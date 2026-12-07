@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { ArrowUpRight, Moon, Sun } from "lucide-react";
 import { HeroShowcase } from "./components/HeroShowcase";
+import { ProductSuiteBento } from "./components/ProductSuiteBento";
 import { ArchitectureExplorer } from "./components/ArchitectureExplorer";
 import { HubMarketplace } from "./components/HubMarketplace";
 import { QuickstartSection } from "./components/QuickstartSection";
@@ -24,21 +25,24 @@ export default function App() {
   }, [dark]);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Sticky Top Navbar */}
-      <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 backdrop-blur-md">
-        <div className="mx-auto flex h-15 max-w-6xl items-center justify-between px-5">
+    <div className="min-h-screen flex flex-col selection:bg-[var(--accent-champagne)]/25">
+      {/* Minimalist Glass Top Navigation */}
+      <header className="sticky top-0 z-40 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between border-x border-[var(--border-hairline)] px-5">
           <a href="#" className="flex items-center gap-2.5">
-            <img src="/favicon.svg" alt="Curu Labs" className="h-7 w-7 rounded-lg" />
-            <span className="font-semibold tracking-tight text-base">Curu Labs</span>
+            <img src="/favicon.svg" alt="Curu Labs" className="h-6 w-6 rounded-md" />
+            <span className="font-semibold tracking-tight text-sm">Curu Labs</span>
           </a>
 
-          <nav className="hidden items-center gap-6 text-xs font-medium text-[var(--text-secondary)] md:flex">
+          <nav className="hidden items-center gap-7 text-xs font-medium text-[var(--text-secondary)] md:flex">
+            <a href="#products" className="transition hover:text-[var(--text-primary)]">
+              产品矩阵
+            </a>
             <a href="#architecture" className="transition hover:text-[var(--text-primary)]">
-              架构与安全
+              技术架构
             </a>
             <a href="#hub" className="transition hover:text-[var(--text-primary)]">
-              岗位与技能集市
+              岗位集市
             </a>
             <a href="#quickstart" className="transition hover:text-[var(--text-primary)]">
               快速部署
@@ -50,17 +54,18 @@ export default function App() {
               type="button"
               onClick={() => setDark((d) => !d)}
               aria-label="切换深浅色主题"
-              className="cursor-pointer rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2 text-[var(--text-secondary)] transition hover:border-[var(--accent-gold)] hover:text-[var(--text-primary)]"
+              className="cursor-pointer rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-1.5 text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
             >
-              {dark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {dark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
             <a
               href="https://github.com/curu-labs"
               target="_blank"
               rel="noreferrer"
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium transition hover:border-[var(--accent-gold)]"
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium transition hover:border-[var(--border-strong)]"
             >
-              GitHub 组织
+              GitHub
+              <ArrowUpRight className="h-3.5 w-3.5 text-[var(--text-muted)]" />
             </a>
           </div>
         </div>
@@ -68,23 +73,29 @@ export default function App() {
 
       <main className="flex-1">
         <HeroShowcase />
+        <ProductSuiteBento />
         <ArchitectureExplorer />
         <HubMarketplace />
         <QuickstartSection />
       </main>
 
-      <footer className="border-t border-[var(--border-subtle)] py-8 text-xs text-[var(--text-muted)]">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5">
-          <div>
-            <span className="font-medium text-[var(--text-secondary)]">Curu Labs</span> · Craft born
-            of mind and will. Released under the MIT License.
+      <footer className="border-t border-[var(--border-hairline)] text-xs text-[var(--text-muted)]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-x border-[var(--border-hairline)] px-5 py-8">
+          <div className="flex items-center gap-2.5">
+            <img src="/favicon.svg" alt="" className="h-4 w-4 rounded-xs opacity-80" />
+            <span>
+              <strong className="font-medium text-[var(--text-secondary)]">Curu Labs</strong> ·{" "}
+              <span className="font-serif-editorial italic text-sm text-[var(--accent-champagne)]">
+                Craft born of mind and will.
+              </span>
+            </span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-5 font-mono text-[11px]">
             <a
               href="https://github.com/curu-labs/vbot"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[var(--text-primary)]"
+              className="hover:text-[var(--text-primary)] transition"
             >
               vbot
             </a>
@@ -92,7 +103,7 @@ export default function App() {
               href="https://github.com/curu-labs/vbot-hub"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[var(--text-primary)]"
+              className="hover:text-[var(--text-primary)] transition"
             >
               vbot-hub
             </a>
@@ -100,10 +111,12 @@ export default function App() {
               href="https://github.com/curu-labs/vbot-deploy"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-[var(--text-primary)]"
+              className="hover:text-[var(--text-primary)] transition"
             >
               vbot-deploy
             </a>
+            <span className="text-[var(--border-strong)]">·</span>
+            <span>MIT License</span>
           </div>
         </div>
       </footer>

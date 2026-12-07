@@ -1,259 +1,421 @@
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, GitPullRequest, ShieldAlert, Sparkles, Terminal, Clock } from "lucide-react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Clock,
+  Command,
+  GitBranch,
+  GitPullRequest,
+  Play,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  Workflow,
+} from "lucide-react";
 
-interface Scenario {
-  id: string;
-  tabLabel: string;
-  botName: string;
-  botAvatar: string;
-  roleBadge: string;
-  taskPrompt: string;
-  steps: { tool: string; summary: string; status: "done" | "pending" }[];
-  approvalTitle: string;
-  approvalDetail: string;
-  diffPreview: string[];
-}
-
-const SCENARIOS: Scenario[] = [
-  {
-    id: "swe",
-    tabLabel: "代码开发 · Worktree 隔离",
-    botName: "SWE 工程师",
-    botAvatar: "🛠️",
-    roleBadge: "swe-engineer",
-    taskPrompt: "排查 cloud/internal/session 中断线重连后 seq 重复推送的问题，补齐竞态单测并提交 PR 审批。",
-    steps: [
-      { tool: "EnterWorktree", summary: "创建独立隔离工作树 .vcoder/worktrees/swe-8f2a", status: "done" },
-      { tool: "Edit · Write", summary: "修正 snapshot_seq + 1 游标边界并新增重连去重单测", status: "done" },
-      { tool: "Bash", summary: "go test -count=1 -race ./internal/session (PASS · 1.42s)", status: "done" },
-      { tool: "swe_propose_pr", summary: "挂起单卡 Diff 审批（沙箱内零 Git 凭据）", status: "pending" },
-    ],
-    approvalTitle: "待你审批 · 创建分支 swe/fix-reconnect-seq 并发起 PR",
-    approvalDetail: "控制面已校验敏感路径未变更，批准后由 Vault 盲注凭据推送至远端仓库。",
-    diffPreview: [
-      "--- a/cloud/internal/session/stream.go",
-      "+++ b/cloud/internal/session/stream.go",
-      "@@ -84,7 +84,7 @@ func (s *Stream) SubscribeAfter(snapshotSeq int64) {",
-      "-    cursor := snapshotSeq",
-      "+    cursor := snapshotSeq + 1 // 严格从快照下一序号续接",
-    ],
-  },
-  {
-    id: "review",
-    tabLabel: "PR 评审 · 行级定位",
-    botName: "代码评审员",
-    botAvatar: "🔍",
-    roleBadge: "pr-reviewer",
-    taskPrompt: "只读审查 PR #42，重点检查多实例并发锁与上一轮未关闭的评审意见是否已修复。",
-    steps: [
-      { tool: "pr_fetch", summary: "拉取 PR #42 Patch Diff 与 2 条历史未解决行内评审线程", status: "done" },
-      { tool: "Grep · Read", summary: "交叉核查 store.go 事务隔离与锁释放分支", status: "done" },
-      { tool: "pr_resolve_thread", summary: "确认上一轮空指针问题已修复，标记线程可关闭", status: "done" },
-      { tool: "pr_comment", summary: "生成结构化 P0/P1 评审报告，等待批准回写 GitHub", status: "pending" },
-    ],
-    approvalTitle: "待你审批 · 回写 1 条 P1 评审建议并关闭已修复线程",
-    approvalDetail: "仅执行只读代码分析，远端评论回写支持在线微调措辞后放行。",
-    diffPreview: [
-      "[P1 · 并发安全] cloud/internal/delegate/store.go:118",
-      "  跨 Pod 委派环检测查询需在同一事务快照内读取边集，",
-      "  建议在 BeginTx 后执行传递闭包检查以避免并发竞态漏判。",
-    ],
-  },
-  {
-    id: "oncall",
-    tabLabel: "例行巡检 · 无事静默",
-    botName: "巡检值班员",
-    botAvatar: "📡",
-    roleBadge: "oncall-sentinel",
-    taskPrompt: "[Cron 0 9 * * 1-5] 检查主干夜间 CI 状态与错误日志；无异常变化时静默结束，不打扰用户。",
-    steps: [
-      { tool: "pr_list · Bash", summary: "核查最近 24h 主干流水线与容器健康指标", status: "done" },
-      { tool: "Grep", summary: "扫描错误日志增量：发现 provisionerd CPU 配额换算溢出告警", status: "done" },
-      { tool: "deliver_file", summary: "生成《晨间巡检异常摘要与修复建议.md》登记至交付物面板", status: "done" },
-      { tool: "notify_feishu", summary: "外出模式下向绑定飞书私聊推送根因卡片", status: "pending" },
-    ],
-    approvalTitle: "巡检策略 · 有异常推送根因摘要，无变化自动调用 no_update 静默结束",
-    approvalDetail: "支持在工作台抽屉一键「立即试跑 (Dry Run)」，单日 Token 预算超限自动熔断。",
-    diffPreview: [
-      "● 09:00 定时唤醒 (EnsureUserMachine → 1.1s 恢复 /workspace)",
-      "● 检出异常: CPU limit '2000m' 解析需按毫核换算 NanoCPUs",
-      "● 产物已归档: /workspace/reports/oncall-2026-12-07.md",
-    ],
-  },
-];
+type StageMode = "vbot" | "vcoder" | "video";
 
 export function HeroShowcase() {
-  const [activeId, setActiveId] = useState<string>("swe");
-  const current = SCENARIOS.find((s) => s.id === activeId) ?? SCENARIOS[0];
+  const [mode, setMode] = useState<StageMode>("vbot");
+  const [playingDemo, setPlayingDemo] = useState(false);
 
   return (
-    <section className="relative overflow-hidden border-b border-[var(--border-subtle)] curu-grid-bg">
+    <section className="relative overflow-hidden border-b border-[var(--border-hairline)]">
+      {/* Ambient architectural grid + radial champagne & silver spotlight */}
+      <div className="pointer-events-none absolute inset-0 hero-atmosphere opacity-90" />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-80 opacity-60 dark:opacity-90"
+        className="pointer-events-none absolute left-1/2 top-0 h-[520px] w-[980px] -translate-x-1/2 opacity-80"
         style={{
           background:
-            "radial-gradient(ellipse 65% 55% at 50% -10%, rgba(224, 174, 92, 0.18), transparent 75%)",
+            "radial-gradient(ellipse 58% 50% at 50% 0%, rgba(230, 198, 135, 0.16) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 78%)",
         }}
       />
 
-      <div className="mx-auto max-w-6xl px-5 pt-14 pb-16 md:pt-20 md:pb-24 relative">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1 text-xs font-medium text-[var(--text-secondary)] shadow-2xs">
-            <Sparkles className="h-3.5 w-3.5 text-[var(--accent-gold)]" />
-            <span>Curu（库如）· 源于心智与意志、足以影响现实世界的工程技艺</span>
+      <div className="relative mx-auto max-w-6xl border-x border-[var(--border-hairline)] px-5 pt-20 pb-20 md:pt-28 md:pb-28">
+        {/* Centered Monumental Editorial Hero */}
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/80 px-3.5 py-1.5 text-xs text-[var(--text-secondary)] backdrop-blur-md shadow-xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-champagne)]" />
+            <span className="font-mono tracking-tight text-[11px] uppercase text-[var(--accent-champagne)]">
+              Curu Labs
+            </span>
+            <span className="text-[var(--border-strong)]">|</span>
+            <span>源于心智与意志的工程技艺</span>
           </div>
 
-          <h1 className="mt-6 text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.15]">
-            可自行部署的{" "}
-            <span className="text-[var(--accent-gold)]">AI 同事工作台</span>
-            <br className="hidden sm:inline" />
-            与可控工程基础设施
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            为 AI 配置岗位职责、双层记忆、工具白名单与定时任务。在 Tauri 桌面或 Web 工作台中交办代码开发、PR
-            评审与例行巡检——任务可直连本机目录，也可交给 7×24 持久云工作区执行。
+          <p className="mt-7 font-serif-editorial italic text-2xl sm:text-3xl text-[var(--accent-champagne)] tracking-normal">
+            “Craft born of mind and will, shaping reality.”
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.035em] sm:text-6xl sm:leading-[1.08] text-display-gradient">
+            面向真实软件工程的
+            <br />
+            自主智能体产品矩阵
+          </h1>
+
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+            从终端与 IDE 内的实时自主编程副驾 <strong className="font-medium text-[var(--text-primary)]">VCoder</strong>
+            ，到 7×24 常驻值守的 AI 同事工作台 <strong className="font-medium text-[var(--text-primary)]">VBot</strong>
+            ——人在回路、零明文密钥入沙箱、全链路可审计。
+          </p>
+
+          {/* High-contrast Linear/Cursor-style CTAs */}
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+            <a
+              href="#products"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 py-2.5 text-sm font-medium text-[var(--bg-canvas)] transition hover:opacity-90"
+            >
+              探索产品矩阵
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setMode("video");
+                setPlayingDemo(false);
+              }}
+              className="cursor-pointer inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-surface)]/80 px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] backdrop-blur-md transition hover:border-[var(--accent-champagne)]"
+            >
+              <Play className="h-3.5 w-3.5 fill-current text-[var(--accent-champagne)]" />
+              观看实机演示
+            </button>
             <a
               href="#hub"
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent-gold)] px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:brightness-110"
+              className="inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
             >
-              浏览岗位与技能集市
-              <ArrowRight className="h-4 w-4" />
-            </a>
-            <a
-              href="#quickstart"
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-medium text-[var(--text-primary)] transition hover:border-[var(--accent-gold)]"
-            >
-              <Terminal className="h-4 w-4 text-[var(--accent-gold)]" />
-              3 分钟本地启动
-            </a>
-            <a
-              href="https://github.com/curu-labs/vbot"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
-            >
-              查看 curu-labs/vbot 源码 →
+              岗位与技能集市
+              <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
         </div>
 
-        {/* Interactive Workbench Live Preview */}
-        <div className="mt-12 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xl overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-4 py-3">
+        {/* Stage Mode Segmented Switcher */}
+        <div className="mt-14 flex justify-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)]/90 p-1 backdrop-blur-xl">
+            <button
+              type="button"
+              onClick={() => setMode("vbot")}
+              className={`cursor-pointer inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                mode === "vbot"
+                  ? "bg-[var(--text-primary)] text-[var(--bg-canvas)] shadow-xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              <Workflow className="h-3.5 w-3.5" />
+              VBot · 常驻同事工作台
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("vcoder")}
+              className={`cursor-pointer inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                mode === "vcoder"
+                  ? "bg-[var(--text-primary)] text-[var(--bg-canvas)] shadow-xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              <Terminal className="h-3.5 w-3.5" />
+              VCoder · CLI & IDE 编程副驾
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("video")}
+              className={`cursor-pointer inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium transition ${
+                mode === "video"
+                  ? "bg-[var(--text-primary)] text-[var(--bg-canvas)] shadow-xs"
+                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              <Play className="h-3 w-3" />
+              全景演示视频 (占位)
+            </button>
+          </div>
+        </div>
+
+        {/* Cinematic Window Frame */}
+        <div
+          className="mt-6 rounded-2xl bg-[#0b0b0f] text-zinc-100 overflow-hidden transition-all"
+          style={{ boxShadow: "var(--stage-shadow)" }}
+        >
+          {/* Window Chrome */}
+          <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.02] px-4 py-3">
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-rose-500/75" />
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-500/75" />
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/75" />
-              <span className="ml-2 text-xs font-mono text-[var(--text-muted)]">
-                VBot Workbench · 真实协作链路预览
+              <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+              <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+              <span className="h-2.5 w-2.5 rounded-full bg-zinc-700" />
+              <span className="ml-3 font-mono text-[11px] text-zinc-500">
+                {mode === "vbot"
+                  ? "VBot Desktop Workbench — Tauri 2 · Connected to Cloud Control Plane"
+                  : mode === "vcoder"
+                    ? "VCoder v0.6 — Autonomous CLI & VSCode In-Loop Agent"
+                    : "Curu Labs Product Keynote — 1920×1080 Demo Reel Placeholder"}
               </span>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {SCENARIOS.map((sc) => {
-                const active = sc.id === current.id;
-                return (
-                  <button
-                    key={sc.id}
-                    type="button"
-                    onClick={() => setActiveId(sc.id)}
-                    className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition ${
-                      active
-                        ? "bg-[var(--accent-gold)] text-slate-950 shadow-xs"
-                        : "text-[var(--text-secondary)] hover:bg-black/5 dark:hover:bg-white/5"
-                    }`}
-                  >
-                    {sc.tabLabel}
-                  </button>
-                );
-              })}
+            <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] text-zinc-500">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Zero-Secret Sandbox
+              </span>
             </div>
           </div>
 
-          <div className="grid gap-6 p-5 lg:grid-cols-12 lg:p-6">
-            {/* Left column: Prompt & Execution trace */}
-            <div className="lg:col-span-7 space-y-4">
-              <div className="flex items-start gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xl">
-                  {current.botAvatar}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-sm">{current.botName}</span>
-                    <span className="rounded bg-[var(--accent-gold-soft)] px-2 py-0.5 font-mono text-[11px] text-[var(--accent-gold)]">
-                      {current.roleBadge}
-                    </span>
+          {/* Stage Body 1: VBot 3-Pane Workbench */}
+          {mode === "vbot" && (
+            <div className="grid min-h-[430px] lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.06]">
+              {/* Left Sidebar: Teammate Roster */}
+              <div className="lg:col-span-3 bg-white/[0.01] p-4 flex flex-col justify-between">
+                <div>
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 px-2">
+                    AI Teammates Roster
                   </div>
-                  <p className="mt-1.5 text-sm text-[var(--text-secondary)] leading-relaxed">
-                    “{current.taskPrompt}”
-                  </p>
+                  <div className="mt-3 space-y-1.5">
+                    {[
+                      { name: "首席助理", role: "chief", state: "在线待命", active: false },
+                      { name: "SWE 工程师", role: "swe", state: "等待 Diff 审批", active: true },
+                      { name: "代码评审员", role: "pr_review", state: "已完成 #42 复审", active: false },
+                      { name: "巡检值班员", role: "oncall", state: "09:00 静默巡检正常", active: false },
+                    ].map((b) => (
+                      <div
+                        key={b.role}
+                        className={`rounded-xl px-3 py-2.5 transition ${
+                          b.active
+                            ? "border border-[#e6c687]/35 bg-[#e6c687]/[0.08]"
+                            : "border border-transparent hover:bg-white/[0.03]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-medium text-zinc-100">{b.name}</span>
+                          <span
+                            className={`h-1.5 w-1.5 rounded-full ${
+                              b.active ? "bg-amber-400" : "bg-emerald-400/70"
+                            }`}
+                          />
+                        </div>
+                        <div className="mt-1 text-[11px] text-zinc-500">{b.state}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-6 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-[11px] text-zinc-400">
+                  <div className="flex items-center justify-between text-zinc-300 font-medium">
+                    <span>持久云工作区</span>
+                    <span className="font-mono text-[10px] text-emerald-400">RUNNING</span>
+                  </div>
+                  <div className="mt-1 font-mono text-[10px] text-zinc-500">
+                    /workspace · 空闲 30m 自动休眠保盘
+                  </div>
                 </div>
               </div>
 
-              <div className="space-y-2">
-                {current.steps.map((st, idx) => (
+              {/* Center: Live Agent Loop Trace */}
+              <div className="lg:col-span-5 p-5 space-y-4">
+                <div className="rounded-xl border border-white/[0.07] bg-white/[0.025] p-3.5">
+                  <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                    <span className="font-mono">USER → swe-engineer</span>
+                    <span>独立工作树执行</span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-zinc-200">
+                    排查断线重连后事件流序号重复投递的边界问题，补齐竞态单测并发起 PR。
+                  </p>
+                </div>
+
+                <div className="space-y-2 font-mono text-xs">
+                  <div className="flex items-center gap-2.5 rounded-lg border border-white/[0.05] bg-white/[0.015] px-3 py-2">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                    <span className="text-[#e6c687]">EnterWorktree</span>
+                    <span className="truncate text-zinc-400">.vcoder/worktrees/swe-94c1</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 rounded-lg border border-white/[0.05] bg-white/[0.015] px-3 py-2">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                    <span className="text-[#e6c687]">Edit</span>
+                    <span className="truncate text-zinc-400">cloud/internal/session/stream.go</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 rounded-lg border border-white/[0.05] bg-white/[0.015] px-3 py-2">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                    <span className="text-[#e6c687]">Bash</span>
+                    <span className="truncate text-zinc-400">go test -race ./internal/session (PASS)</span>
+                  </div>
+                  <div className="flex items-center gap-2.5 rounded-lg border border-amber-400/25 bg-amber-400/[0.06] px-3 py-2">
+                    <Clock className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                    <span className="text-amber-300">swe_propose_pr</span>
+                    <span className="truncate text-zinc-300">已挂起审批 · 释放控制面协程</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Pending Approval Diff Card */}
+              <div className="lg:col-span-4 bg-white/[0.015] p-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-300">
+                      <GitPullRequest className="h-3.5 w-3.5" />
+                      Pending Approval · 单卡提审
+                    </span>
+                    <span className="rounded bg-white/[0.06] px-2 py-0.5 font-mono text-[10px] text-zinc-400">
+                      飞书已同步
+                    </span>
+                  </div>
+
+                  <div className="mt-3 rounded-xl border border-white/[0.08] bg-[#060608] p-3.5 font-mono text-[11px] leading-relaxed">
+                    <div className="text-zinc-500">branch: swe/fix-stream-cursor</div>
+                    <div className="mt-2 text-zinc-400">@@ -84,7 +84,7 @@ SubscribeAfter</div>
+                    <div className="text-rose-400/90">- cursor := snapshotSeq</div>
+                    <div className="text-emerald-400">+ cursor := snapshotSeq + 1</div>
+                    <div className="mt-1 text-emerald-400">+ // 严格从快照下一序号无缝续接</div>
+                  </div>
+
+                  <p className="mt-3 text-[11px] leading-relaxed text-zinc-400">
+                    沙箱内不持有 Git 凭据；批准后由控制面 Vault 盲注 Token 原子推送分支并创建 PR。
+                  </p>
+                </div>
+
+                <div className="mt-4 flex items-center gap-2 pt-3 border-t border-white/[0.06]">
+                  <span className="flex-1 text-center rounded-lg bg-zinc-100 py-1.5 text-xs font-medium text-zinc-950">
+                    批准并创建 PR
+                  </span>
+                  <span className="rounded-lg border border-white/[0.1] px-3 py-1.5 text-xs text-zinc-300">
+                    微调分支名
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Stage Body 2: VCoder CLI & IDE Split View */}
+          {mode === "vcoder" && (
+            <div className="grid min-h-[430px] lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.06]">
+              {/* Left: VCoder CLI Terminal */}
+              <div className="lg:col-span-6 p-5 font-mono text-xs flex flex-col justify-between bg-[#08080b]">
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between text-[11px] text-zinc-500">
+                    <span>zsh — vcoder (CLI v0.6.8)</span>
+                    <span className="rounded border border-white/10 px-2 py-0.5 text-[10px] text-[#e6c687]">
+                      PLAN MODE
+                    </span>
+                  </div>
+                  <div className="text-zinc-300">
+                    <span className="text-emerald-400">➜</span>{" "}
+                    <span className="text-zinc-100">vcoder</span>
+                  </div>
+                  <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3 text-zinc-300 leading-relaxed">
+                    <span className="text-[#e6c687]">/plan</span> 分析{" "}
+                    <span className="rounded bg-white/10 px-1.5 py-0.5 text-zinc-100">
+                      @src/auth/jwt.ts
+                    </span>{" "}
+                    鉴权链路，补充 Refresh Token 轮换机制并修复过期边界单测。
+                  </div>
+                  <div className="space-y-1.5 text-[11px] text-zinc-400 pl-1">
+                    <div>● Subagent [Explore] 已检索 14 个关联引用文件 (380ms)</div>
+                    <div>● Subagent [Plan] 已生成 3 步重构方案并通过架构约束校验 (VCODER.md)</div>
+                    <div className="text-emerald-400">
+                      ✓ 方案已确认，正在流式生成行级补丁...
+                      <span className="ml-1 inline-block h-3.5 w-1.5 bg-[#e6c687] align-middle animate-cursor" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-white/[0.06] pt-3 text-[11px] text-zinc-500">
+                  <span className="rounded border border-white/10 px-1.5 py-0.5">/plan</span>
+                  <span className="rounded border border-white/10 px-1.5 py-0.5">/rewind 回退检查点</span>
+                  <span className="rounded border border-white/10 px-1.5 py-0.5">/compact</span>
+                  <span className="ml-auto text-zinc-400">CLI 与 VSCode 共享同一运行时</span>
+                </div>
+              </div>
+
+              {/* Right: VSCode Inline Diff Review */}
+              <div className="lg:col-span-6 p-5 bg-white/[0.015] flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="inline-flex items-center gap-2 font-mono text-zinc-300">
+                      <GitBranch className="h-3.5 w-3.5 text-[#e6c687]" />
+                      src/auth/jwt.ts · 待审变更池 (2 Hunks)
+                    </span>
+                    <span className="font-mono text-[11px] text-zinc-500">VSCode Extension</span>
+                  </div>
+
+                  <div className="mt-3.5 rounded-xl border border-white/[0.08] bg-[#060608] p-4 font-mono text-[11px] leading-relaxed space-y-1">
+                    <div className="text-zinc-500">42 │ export async function rotateRefreshToken(token: string) &#123;</div>
+                    <div className="bg-rose-500/10 text-rose-300 px-2 py-0.5 rounded">
+                      - 43 │   return signToken(decode(token).sub);
+                    </div>
+                    <div className="bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded">
+                      + 43 │   const claims = await verifyRefreshClaims(token);
+                    </div>
+                    <div className="bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded">
+                      + 44 │   await revokeTokenFamilyIfReused(claims.jti);
+                    </div>
+                    <div className="bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded">
+                      + 45 │   return issueTokenPair(claims.sub, claims.familyId);
+                    </div>
+                    <div className="text-zinc-500">46 │ &#125;</div>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 text-xs">
+                  <span className="inline-flex items-center gap-1.5 text-zinc-400">
+                    <ShieldCheck className="h-4 w-4 text-emerald-400" />
+                    支持逐行接受、拒绝或历史分支一键回滚
+                  </span>
+                  <div className="flex items-center gap-1.5 font-mono text-[11px]">
+                    <span className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-1 text-zinc-200">
+                      <Command className="h-3 w-3" />Y 接受
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Stage Body 3: Cinematic Video Reel Placeholder */}
+          {mode === "video" && (
+            <div className="relative min-h-[430px] flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-[#0d0d12] to-[#07070a]">
+              <div
+                className="pointer-events-none absolute inset-0 opacity-45"
+                style={{
+                  background:
+                    "radial-gradient(circle at 50% 45%, rgba(230, 198, 135, 0.16), transparent 62%)",
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => setPlayingDemo((p) => !p)}
+                className="cursor-pointer group relative flex h-20 w-20 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] backdrop-blur-md transition hover:scale-105 hover:border-[#e6c687]"
+              >
+                <Play className="h-7 w-7 translate-x-0.5 fill-[#e6c687] text-[#e6c687]" />
+              </button>
+
+              <div className="relative mt-5 max-w-md">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-0.5 font-mono text-[11px] text-[#e6c687]">
+                  <Sparkles className="h-3 w-3" />
+                  DEMO VIDEO PLACEHOLDER · 16:9 (1920×1080)
+                </div>
+                <h3 className="mt-3 text-lg font-medium text-zinc-100">
+                  {playingDemo
+                    ? "演示视频槽位已预留 — 放入实机录屏 MP4 或嵌入地址即可直接播放"
+                    : "Curu Labs 全流程实机演示（02:30 预留画幅）"}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                  涵盖 VCoder 终端/IDE 实时重构、VBot 跨岗位异步委派、云桌面人机验证接管与单卡 PR 发布。
+                </p>
+              </div>
+
+              {/* Chapter Timeline Placeholder */}
+              <div className="relative mt-8 grid w-full max-w-3xl gap-2.5 sm:grid-cols-3 text-left font-mono text-[11px]">
+                {[
+                  { time: "00:00", title: "VCoder Plan-First 结对重构" },
+                  { time: "00:54", title: "VBot 独立工作树与 PR 评审" },
+                  { time: "01:48", title: "飞书审批同步与云桌面接管" },
+                ].map((ch) => (
                   <div
-                    key={idx}
-                    className="flex items-center gap-3 rounded-lg border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs sm:text-sm"
+                    key={ch.time}
+                    className="rounded-xl border border-white/[0.07] bg-white/[0.025] px-3.5 py-2.5"
                   >
-                    {st.status === "done" ? (
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
-                    ) : (
-                      <Clock className="h-4 w-4 shrink-0 text-amber-500" />
-                    )}
-                    <code className="shrink-0 rounded bg-[var(--bg-elevated)] px-2 py-0.5 text-xs font-medium text-[var(--accent-gold)]">
-                      {st.tool}
-                    </code>
-                    <span className="truncate text-[var(--text-secondary)]">{st.summary}</span>
+                    <div className="text-[#e6c687]">{ch.time}</div>
+                    <div className="mt-0.5 font-sans text-xs text-zinc-300">{ch.title}</div>
                   </div>
                 ))}
               </div>
             </div>
-
-            {/* Right column: Human-in-the-loop Approval & Diff Card */}
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-xl border border-amber-500/30 bg-amber-500/[0.04] p-4">
-              <div>
-                <div className="flex items-center gap-2 text-xs font-semibold text-amber-600 dark:text-amber-400">
-                  <ShieldAlert className="h-4 w-4 shrink-0" />
-                  <span>人在回路守卫 (Pending Hub)</span>
-                </div>
-                <h3 className="mt-2 text-sm font-semibold leading-snug">{current.approvalTitle}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                  {current.approvalDetail}
-                </p>
-
-                <pre className="mt-3.5 overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[#0b0f17] p-3 text-[11px] leading-relaxed text-slate-300">
-                  {current.diffPreview.map((line, i) => (
-                    <div
-                      key={i}
-                      className={
-                        line.startsWith("+") && !line.startsWith("+++")
-                          ? "text-emerald-400"
-                          : line.startsWith("-") && !line.startsWith("---")
-                            ? "text-rose-400"
-                            : "text-slate-300"
-                      }
-                    >
-                      {line}
-                    </div>
-                  ))}
-                </pre>
-              </div>
-
-              <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 text-xs">
-                <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
-                  <GitPullRequest className="h-3.5 w-3.5" />
-                  桌面端与飞书卡片双向幂等同步
-                </span>
-                <span className="rounded-md bg-emerald-500/15 px-2.5 py-1 font-medium text-emerald-600 dark:text-emerald-400">
-                  支持微调参数放行
-                </span>
-              </div>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </section>
