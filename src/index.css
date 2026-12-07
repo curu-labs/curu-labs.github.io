@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #faf9f6;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f3f1ec;
+    --border-subtle: #e5e1d8;
+    --text-primary: #14171f;
+    --text-secondary: #4b5563;
+    --text-muted: #78716c;
+    --accent-gold: #b0741e;
+    --accent-gold-soft: rgba(176, 116, 30, 0.11);
+  }
+
+  .dark {
+    --bg-canvas: #080b11;
+    --bg-surface: #0f141e;
+    --bg-elevated: #151c2a;
+    --border-subtle: #1f293d;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-gold: #e0ae5c;
+    --accent-gold-soft: rgba(224, 174, 92, 0.13);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+.curu-grid-bg {
+  background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.14) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.dark .curu-grid-bg {
+  background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.09) 1px, transparent 0);
+}
