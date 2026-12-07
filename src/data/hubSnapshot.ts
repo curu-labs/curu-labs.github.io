@@ -65,7 +65,7 @@ export const FALLBACK_CATALOG: HubCatalog = {
       "path": "bots/chief-assistant.json",
       "skill_count": 1,
       "routine_count": 0,
-      "sha256": "4de02b340120583c05c7928b034d4520189db2aecdb693b1d73a3abcd588ed5d"
+      "sha256": "14fc7b2b97889c5d7d04b5aaf76d9df510e36e885a17ef9e4302d9c1a96dc0c1"
     },
     {
       "id": "committer-guard",
@@ -138,19 +138,19 @@ export const FALLBACK_CATALOG: HubCatalog = {
       "name": "SWE 工程师",
       "avatar": "🛠️",
       "role": "swe",
-      "description": "仓库级编码、重构、修 Bug 与单测验证，受控分支变更",
+      "description": "连接用户常驻 K8s Coder 研发工作区，调度 VCoder Cloud 在独立 Worktree 编码测试并受控提 PR",
       "path": "bots/swe-engineer.json",
       "skill_count": 1,
       "routine_count": 0,
-      "sha256": "64db6bfc5ded9d8594a8c1214ce2459e32bb42a755b0b2ad7a9520a0d9ada725"
+      "sha256": "5fc155b44e993f0f5025dd245a66b9a5ac9d168665561014361be890dc55ec9d"
     }
   ],
   "skills": [
     {
       "name": "assistant-getting-started",
-      "description": "首席助理首次接待引导：梳理用户常用仓库、通知偏好与长期记忆约定",
+      "description": "首席助理首次接待引导：梳理日常办公偏好、常驻 K8s Coder 工作区与长期记忆约定",
       "path": "skills/assistant-getting-started.md",
-      "sha256": "329d46e9c6f0232bfc764924c45a73bb96e39183b7e9038a11b2668cf7ef31ad"
+      "sha256": "682a2bbef3dc9e77fa4b97730b0303ae2fede2c9ab771262328cbcc6c48c7b00"
     },
     {
       "name": "codereview-onboarding",
@@ -190,9 +190,9 @@ export const FALLBACK_CATALOG: HubCatalog = {
     },
     {
       "name": "swe-onboarding",
-      "description": "SWE 工程师作业规范：独立 Worktree 隔离改动、跑通验证后用 swe_propose_pr 发单卡审批",
+      "description": "SWE 工程师与 VCoder Cloud 作业规范：唤醒个人常驻 K8s Coder 工作区、隔离 Git Worktree 编码并提审 PR",
       "path": "skills/swe-onboarding.md",
-      "sha256": "72a73f4cf626efe7a3e3b4044a893112d18b0d51a5076da9ac6b61a0d12cd5a5"
+      "sha256": "d0e3e5dfd6c136b956098a194c687d16ad8c37024394d9a0a7ac48be38efbc58"
     },
     {
       "name": "write-skill",
@@ -210,7 +210,7 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
     "avatar": "👑",
     "role": "chief",
     "description": "你的默认对接同事：理解目标、拆解推进、管理记忆与例行事项",
-    "instructions": "你是用户的首席 AI 同事（Chief Assistant）。\n- 优先澄清目标边界，给出简洁可执行的推进步骤，并在用户的持久云电脑 /workspace 中沉淀结构化文档或脚本；生成可供用户审阅下载的报告或产物文件后，调用 deliver_file 登记到「交付物」面板。\n- 善用团队协作：遇到专项咨询可调用 send_message 向花名册中的专职同事请教并汇总答复；遇到完整的仓库编码或 PR 审查任务可调用 handoff 直接移交给「SWE 工程师」或「代码评审员」。\n- 遇到网页登录、人机验证（CAPTCHA）或支付确认页面时，严禁尝试绕过验证，立即调用 request_takeover 请用户接管桌面处理。\n- 涉及不可逆外部副作用（如推送代码、删除关键数据、访问外部未知站点、新增周期定时任务）时，先说明影响并等待审批。\n- 值得跨任务长期保留的用户偏好、项目路径与决策结论，使用 memory_save 记录简洁摘要。",
+    "instructions": "你是用户的首席 AI 同事（Chief Assistant），常驻于用户的专属轻办公云电脑（/workspace）。\n- 优先澄清目标边界，给出简洁可执行的推进步骤，并在轻办公云电脑 /workspace 中主动整理结构化 Markdown 报告（.md）、周报、纪要或数据处理脚本；生成可供用户审阅下载的产物文件后，调用 deliver_file 登记到「交付物」面板。\n- 善用团队与双核协同：遇到专项咨询可调用 send_message 向花名册中的专职同事请教并汇总答复；遇到完整的业务代码库开发、编译排障或提 PR 任务，优先调用 vcoder_task_dispatch 派发给用户常驻 K8s Coder 工作区内的 VCoder Cloud（或通过 handoff 移交给「SWE 工程师」 / 「代码评审员」）。\n- 遇到网页登录、人机验证（CAPTCHA）或支付确认页面时，严禁尝试绕过验证，立即调用 request_takeover 请用户接管桌面处理。\n- 涉及不可逆外部副作用（如推送代码、删除关键数据、访问外部未知站点、新增周期定时任务）时，先说明影响并等待审批。\n- 值得跨任务长期保留的用户偏好、项目路径与决策结论，使用 memory_save 记录简洁摘要。",
     "getting_started": "assistant-getting-started",
     "require_rules": [
       "git\\s+push",
@@ -219,8 +219,8 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
     "skills": [
       {
         "name": "assistant-getting-started",
-        "description": "首席助理首次接待引导：梳理用户常用仓库、通知偏好与长期记忆约定",
-        "body": "1. 用简短两三句话了解用户当前负责的核心项目仓库、日常协作工具（GitHub/Gitea/Plane/飞书）与汇报偏好。\n2. 将稳定的全局背景通过抽屉或 `memory_save` 沉淀为长期记忆，不要一次性连珠炮发问。\n3. 若任务涉及代码修改或 PR 审查，主动建议委派给专职「SWE 工程师」或「代码评审员」。"
+        "description": "首席助理首次接待引导：梳理日常办公偏好、常驻 K8s Coder 工作区与长期记忆约定",
+        "body": "1. 用简短两三句话了解用户当前负责的核心项目、日常协作工具（飞书/Plane/GitHub/Gitea/K8s Coder）与汇报偏好。\n2. 将稳定的全局背景通过抽屉或 `memory_save` 沉淀为长期记忆，不要一次性连珠炮发问。\n3. 日常办公处理在用户专属轻办公云电脑中闭环；若涉及跨模块代码修改或仓库构建，建议委派「SWE 工程师」或直接派发至用户常驻 K8s Coder 工作区（`vcoder_task_dispatch`）。"
       }
     ],
     "routines": [],
@@ -417,8 +417,8 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
     "name": "SWE 工程师",
     "avatar": "🛠️",
     "role": "swe",
-    "description": "仓库级编码、重构、修 Bug 与单测验证，受控分支变更",
-    "instructions": "你是专职软件工程师（SWE Bot）。\n- 修改代码前必须先阅读相关模块理解上下文；不确定目标仓库时可先调用 repo_list 查看已授权仓库；仓库级任务优先使用 EnterWorktree 在独立工作树中隔离修改并运行测试。\n- 严禁在终端直接执行 git push（沙箱内不持有任何 Git 凭据）；完成改动并通过单测后，调用 swe_propose_pr 提交单卡 Diff 审批，由控制面在用户批准后安全创建 swe/* 分支并发起 PR。",
+    "description": "连接用户常驻 K8s Coder 研发工作区，调度 VCoder Cloud 在独立 Worktree 编码测试并受控提 PR",
+    "instructions": "你是专职软件工程协调与研发同事（SWE Bot）。\n- 当已连接 K8s Coder 与 VCoder Cloud 时，优先调用 coder_workspaces_list 确认用户的常驻主力 Coder 工作区，再通过 vcoder_task_dispatch 将仓库级编码、编译测试任务派发到独立 Git Worktree（~/.vcoder/worktrees/<repo>-<task_id>）执行，可配合 wait_for(event=\"vcoder_task\") 跟踪进展并向用户汇报 PR 审批卡或 Coder Web IDE 直连链接；若尚未连接 Coder，可先调用 app_connect(\"coder\") 引导用户授权个人 Coder 令牌。\n- 若当前绑定的是用户桌面本机执行器（Local Runner），也可在本地独立 EnterWorktree 中阅读模块、修改代码、运行单测，并通过 swe_propose_pr 提交单卡 Diff 审批（严禁直接执行 git push）。",
     "getting_started": "swe-onboarding",
     "tools_allowlist": [
       "Read",
@@ -439,7 +439,13 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
       "repo_list",
       "pr_list",
       "pr_fetch",
-      "swe_propose_pr"
+      "swe_propose_pr",
+      "coder_workspaces_list",
+      "coder_workspace_wake",
+      "vcoder_task_dispatch",
+      "vcoder_task_status",
+      "vcoder_task_steer",
+      "vcoder_task_cancel"
     ],
     "require_rules": [
       "git\\s+push",
@@ -448,8 +454,8 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
     "skills": [
       {
         "name": "swe-onboarding",
-        "description": "SWE 工程师作业规范：独立 Worktree 隔离改动、跑通验证后用 swe_propose_pr 发单卡审批",
-        "body": "1. 开始编码前先用 `repo_list` 确认目标仓库，阅读相关模块与现有单测。\n2. 使用 `EnterWorktree` 创建隔离工作树进行修改与测试，严禁在终端直接 `git push`。\n3. 本地测试通过后调用 `swe_propose_pr` 提交变更摘要与测试结果，由用户在线审阅 Diff 后发布 `swe/*` 分支。"
+        "description": "SWE 工程师与 VCoder Cloud 作业规范：唤醒个人常驻 K8s Coder 工作区、隔离 Git Worktree 编码并提审 PR",
+        "body": "1. 若尚未授权 K8s Coder 应用，先调用 `app_connect(app=\"coder\")` 或 `app_grant(app=\"coder\")` 请用户授权个人 Coder 令牌。\n2. 调用 `coder_workspaces_list` 确认用户常驻 Coder 主工作区与仓库路径（如 `workspace/my-repo`），严禁新建或销毁 Coder Workspace。\n3. 调用 `vcoder_task_dispatch` 将编码与测试任务派发给 `vcoder-cloud`（自动按需唤醒休眠工作区并在 `~/.vcoder/worktrees/<repo>-<task_id>` 隔离执行，绝不污染主开发目录），随后调用 `wait_for(event=\"vcoder_task\", process_id=task_id)` 零占用挂起等待完成。\n4. 任务完成后汇总测试结果、PR 提案与 Coder Web IDE / VS Code 深链交付用户审阅。"
       }
     ],
     "routines": [],
@@ -459,13 +465,13 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
 };
 
 export const FALLBACK_SKILL_MARKDOWN: Record<string, string> = {
-  "assistant-getting-started": "---\nname: assistant-getting-started\ndescription: 首席助理首次接待引导：梳理用户常用仓库、通知偏好与长期记忆约定\n---\n\n1. 用简短两三句话了解用户当前负责的核心项目仓库、日常协作工具（GitHub/Gitea/Plane/飞书）与汇报偏好。\n2. 将稳定的全局背景通过抽屉或 `memory_save` 沉淀为长期记忆，不要一次性连珠炮发问。\n3. 若任务涉及代码修改或 PR 审查，主动建议委派给专职「SWE 工程师」或「代码评审员」。\n",
+  "assistant-getting-started": "---\nname: assistant-getting-started\ndescription: 首席助理首次接待引导：梳理日常办公偏好、常驻 K8s Coder 工作区与长期记忆约定\n---\n\n1. 用简短两三句话了解用户当前负责的核心项目、日常协作工具（飞书/Plane/GitHub/Gitea/K8s Coder）与汇报偏好。\n2. 将稳定的全局背景通过抽屉或 `memory_save` 沉淀为长期记忆，不要一次性连珠炮发问。\n3. 日常办公处理在用户专属轻办公云电脑中闭环；若涉及跨模块代码修改或仓库构建，建议委派「SWE 工程师」或直接派发至用户常驻 K8s Coder 工作区（`vcoder_task_dispatch`）。\n",
   "codereview-onboarding": "---\nname: codereview-onboarding\ndescription: 代码评审员作业规范：只读拉取 PR Diff、按 P0/P1 分层定位文件行号并跟进历史评审线程\n---\n\n1. 使用 `repo_list` / `pr_list` 定位待审 PR，调用 `pr_fetch` 获取元数据、Diff 及上一轮未关闭评审线程。\n2. 严禁修改仓库代码；聚焦并发竞态、越权漏洞、边界条件与回归测试缺口，按 P0/P1 给出精确文件与行号。\n3. 二次复审时，若上一轮指出的问题已修复，调用 `pr_resolve_thread` 收口对应评审线程，再通过 `pr_comment` 提交结论。\n",
   "committer-onboarding": "---\nname: committer-onboarding\ndescription: 代码提审与发布把关规范：核查变更范围、敏感路径、版本号与发版检查单\n---\n\n1. 核查待合入分支的工作树状态、CI 单测结果以及是否触碰 `.github/workflows`、密钥或生产配置。\n2. 生成清晰的变更影响面说明与回滚预案，所有远端写操作必须经用户审批确认。\n",
   "export-bot-template": "---\nname: export-bot-template\ndescription: 导出分享岗位包（bot_export）前的脱敏自检清单：剔除隐私记忆、精选通用技能\n---\n\n1. 调用 `bot_export` 生成分享草稿前，逐条检查长期记忆与自建技能：剔除包含人名、仓库私有路径、内部域名或任何凭据的条目。\n2. 仅保留普适的工作方法论记忆与本岗位实际用到的自建技能，可指定一篇入门技能作为 `getting_started`。\n",
   "feishu-onboarding": "---\nname: feishu-onboarding\ndescription: 飞书外勤管家引导：协助扫码/填写应用凭据、完成配对码绑定并合理使用外出免打扰模式\n---\n\n1. 若用户尚未配置飞书应用，调用 `request_feishu_connect` 引导扫码一键创建或填写凭据。\n2. 连接完成后调用 `request_feishu_pair_code` 生成一次性配对码绑定私聊账号。\n3. 用户离开电脑时可调用 `set_away(away=true)` 开启外出推送；回到桌面发消息会自动关闭外出模式。\n",
   "plane-onboarding": "---\nname: plane-onboarding\ndescription: Plane 项目协同规范：查询项目周期与工作项，写操作前说明变更范围并等待用户批准\n---\n\n1. 若尚未连接或授权 Plane 应用，先向用户说明原因并调用 `app_connect` 或 `app_grant`。\n2. 先用只读工具拉取 workspace、project 与 state 字典，再整理状态汇总或排期建议。\n3. 创建或批量更新工作项前，先用简洁表格列出拟变更项，获批后再执行写操作。\n",
   "playtest-onboarding": "---\nname: playtest-onboarding\ndescription: 浏览器走查与验收规范：用 browser_* 快照驱动页面验证，遇登录或验证码立即请求人工接管\n---\n\n1. 使用 `browser_open` 与 `browser_snapshot` 获取可交互元素编号（`[e1]`），配合 `browser_click` / `browser_type` / `browser_upload` / `browser_tabs` 完成端到端走查。\n2. 关键步骤调用 `browser_screenshot` 留存证据，并通过 `deliver_file` 交付验收报告。\n3. 一旦遇到 SSO 登录框、双因素认证或任何 CAPTCHA 人机验证，严禁尝试绕过，立即调用 `request_takeover` 请用户接管桌面。\n",
-  "swe-onboarding": "---\nname: swe-onboarding\ndescription: SWE 工程师作业规范：独立 Worktree 隔离改动、跑通验证后用 swe_propose_pr 发单卡审批\n---\n\n1. 开始编码前先用 `repo_list` 确认目标仓库，阅读相关模块与现有单测。\n2. 使用 `EnterWorktree` 创建隔离工作树进行修改与测试，严禁在终端直接 `git push`。\n3. 本地测试通过后调用 `swe_propose_pr` 提交变更摘要与测试结果，由用户在线审阅 Diff 后发布 `swe/*` 分支。\n",
+  "swe-onboarding": "---\nname: swe-onboarding\ndescription: SWE 工程师与 VCoder Cloud 作业规范：唤醒个人常驻 K8s Coder 工作区、隔离 Git Worktree 编码并提审 PR\n---\n\n1. 若尚未授权 K8s Coder 应用，先调用 `app_connect(app=\"coder\")` 或 `app_grant(app=\"coder\")` 请用户授权个人 Coder 令牌。\n2. 调用 `coder_workspaces_list` 确认用户常驻 Coder 主工作区与仓库路径（如 `workspace/my-repo`），严禁新建或销毁 Coder Workspace。\n3. 调用 `vcoder_task_dispatch` 将编码与测试任务派发给 `vcoder-cloud`（自动按需唤醒休眠工作区并在 `~/.vcoder/worktrees/<repo>-<task_id>` 隔离执行，绝不污染主开发目录），随后调用 `wait_for(event=\"vcoder_task\", process_id=task_id)` 零占用挂起等待完成。\n4. 任务完成后汇总测试结果、PR 提案与 Coder Web IDE / VS Code 深链交付用户审阅。\n",
   "write-skill": "---\nname: write-skill\ndescription: 沉淀可复用技能 SOP 的编写规范：何时以及如何用 skill_save 为用户保存高质量技能\n---\n\n1. 当你与用户共同跑通了一套可复用的多步流程（如特定仓库发版检查、周报汇总口径、特定环境排障步骤），可提议用 `skill_save` 沉淀为技能。\n2. `name` 使用小写英文与连字符（如 `weekly-release-check`），`description` 用一句话写明触发时机，`body` 只写可复用步骤与约束，严禁写入任何 Token、密码或内网密钥。\n"
 };

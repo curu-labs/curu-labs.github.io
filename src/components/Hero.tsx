@@ -62,7 +62,7 @@ export function Hero() {
           <span className="line"><span data-line style={{ "--i": 1 } as CSSProperties}>AI 工程同事</span></span>
         </h1>
         <p className="hero__lead" data-load style={{ "--d": "420ms" } as CSSProperties}>
-          Curu Labs 是一个开源实验室。VCoder 在终端里和你结对写代码，VBot 让 AI 同事 7×24 值守仓库，任何 git push 都要你点头。
+          Curu Labs 是一个开源实验室。VBot 在专属轻办公云电脑里处理日常协同，VCoder Cloud 唤醒你的常驻 K8s Coder 工作区在独立 Worktree 写代码，任何 git push 都要你点头。
         </p>
         <p className="hero__act" data-load style={{ "--d": "500ms" } as CSSProperties}>
           <a className="button" href="#start">部署 VBot</a>

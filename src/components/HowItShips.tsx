@@ -2,12 +2,12 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 const STEPS = [
   {
-    title: "先在独立的工作树里动手。",
-    body: "vcoder-runner 在你的本地目录或云工作区里执行。每次工具调用都带幂等键，断线重连不会重复写文件或重跑命令。",
+    title: "唤醒你的常驻 Coder 工作区，在隔离工作树动手。",
+    body: "VCoder Cloud 从不乱建新环境，而是唤醒你已配好全套工具链的 K8s Coder 工作区，并在锁定的 ~/.vcoder/worktrees 下执行，绝不碰你的主开发目录。",
   },
   {
-    title: "然后停在推送前，等你看 Diff。",
-    body: "bot-controld 把这一轮存成检查点，释放协程，不占任何资源地等。你在桌面、网页或飞书上批准都可以。",
+    title: "然后停在推送前，等你看 Diff 或一键进 Web IDE。",
+    body: "控制面把这一轮存成检查点，释放协程，零资源占用地等。你在桌面、网页、飞书审阅，或点开 Coder Web IDE 直接接手都可以。",
   },
   {
     title: "批准之后，才推分支、开 PR。",

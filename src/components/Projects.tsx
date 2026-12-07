@@ -17,20 +17,39 @@ const OPEN: Project[] = [
   {
     id: "vbot",
     name: "VBot",
-    kind: "7×24 常驻的 AI 同事工作台",
+    kind: "7×24 轻办公云电脑与团队工作台",
     value: "桌面、网页、飞书",
     href: "https://github.com/curu-labs/vbot",
     fragment: (
       <>
-        <Bar left="VBot 花名册" right="8 位同事" />
+        <Bar left="VBot 花名册" right="轻办公云电脑" />
         <ul>
-          <li><span>SWE 工程师</span><span>等你批准</span></li>
+          <li><span>首席助理</span><span>已交付周报.md</span></li>
+          <li><span>SWE 工程师</span><span>Coder 等你批准</span></li>
           <li><span>代码评审员</span><span>已复审 #42</span></li>
-          <li><span>代码提审把关员</span><span>空闲</span></li>
           <li><span>巡检值班员</span><span>周一至周五 09:00</span></li>
           <li><span>体验走查测试员</span><span>云桌面空闲</span></li>
           <li><span>飞书外勤管家</span><span>外出模式</span></li>
         </ul>
+      </>
+    ),
+  },
+  {
+    id: "vcoder-cloud",
+    name: "VCoder Cloud",
+    kind: "K8s Coder 常驻工作区上的编程 Agent",
+    value: "Coder、Worktree",
+    href: "https://github.com/curu-labs/vcoder-cloud",
+    fragment: (
+      <>
+        <Bar left="coder:alice:dev-main" right="隔离 Worktree" />
+        <pre>
+          <span className="c"># 按需唤醒常驻 Coder 工作区，不碰主目录</span>{"\n"}
+          <span className="k">Worktree</span> ~/.vcoder/worktrees/auth-vct_92{"\n"}
+          <span className="k">Runner</span>   vcoder-runner (locked){"\n"}
+          <span className="k">Verify</span>   go test -race ./...  ok{"\n"}
+          <span className="k">Web IDE</span>  /@alice/dev-main/apps/code-server
+        </pre>
       </>
     ),
   },
@@ -59,20 +78,20 @@ const OPEN: Project[] = [
   {
     id: "deploy",
     name: "vbot-deploy",
-    kind: "云工作区镜像与部署栈",
-    value: "Compose、K8s",
+    kind: "双层云工作区镜像与部署栈",
+    value: "Compose、K8s、Coder",
     href: "https://github.com/curu-labs/vbot-deploy",
     fragment: (
       <>
         <Bar left="vbot-deploy/compose" right="zsh" />
         <pre>
           <span className="c">$</span> cp .env.example .env{"\n"}
-          <span className="c"># openssl rand -hex 32 生成密钥，填好 OIDC</span>{"\n"}
+          <span className="c"># 配置密钥、OIDC 与企业 K8s Coder 地址</span>{"\n"}
           <span className="c">$</span> mkdir -p /var/lib/vbot/machines{"\n"}
           <span className="c">$</span> docker compose up -d{"\n"}
-          <span className="k">Started</span>  postgres{"\n"}
-          <span className="k">Started</span>  redis{"\n"}
+          <span className="k">Started</span>  postgres · redis{"\n"}
           <span className="k">Started</span>  provisionerd{"\n"}
+          <span className="k">Started</span>  vcoder-cloudd{"\n"}
           <span className="k">Started</span>  bot-controld
         </pre>
       </>
