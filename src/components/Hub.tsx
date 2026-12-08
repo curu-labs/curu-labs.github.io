@@ -1,9 +1,16 @@
 import { type CSSProperties, useEffect, useState } from "react";
 import { botSummary, downloadText, HUB_BLOB_BASE, SKILL_SHORT } from "../data/hub";
-import type { CatalogBotEntry, CatalogSkillEntry } from "../data/hubSnapshot";
-import { fetchSkillMarkdown, type HubState } from "../data/useHub";
+import type { CatalogBotEntry, CatalogMcpEntry, CatalogSkillEntry, McpSpecPackage } from "../data/hubSnapshot";
+import { fetchMcpSpec, fetchSkillMarkdown, type HubState } from "../data/useHub";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
+const MCP_KIND_LABEL: Record<string, string> = {
+  mcp_http: "Streamable HTTP MCP",
+  github: "GitHub 零密钥桥接",
+  gitea: "Gitea 零密钥桥接",
+  coder: "K8s Coder 工作区桥接",
+};
 
 function BotDetail({ entry, hub }: { entry: CatalogBotEntry; hub: HubState }) {
   const spec = hub.specs[entry.id];
@@ -75,19 +82,69 @@ function SkillDetail({ entry }: { entry: CatalogSkillEntry }) {
   );
 }
 
+function McpDetail({ entry }: { entry: CatalogMcpEntry }) {
+  const [spec, setSpec] = useState<McpSpecPackage | null>(null);
+  const [raw, setRaw] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    fetchMcpSpec(entry.slug, entry.path).then((item) => {
+      if (!cancelled) setSpec(item);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [entry.slug, entry.path]);
+  const json = spec ? JSON.stringify(spec, null, 2) : null;
+  return (
+    <div className="detail" id={`mcp-${entry.slug}`}>
+      <p className="detail__text">{spec?.description ?? entry.description}</p>
+      <dl>
+        <dt>协议类型</dt>
+        <dd><code>{MCP_KIND_LABEL[entry.kind] ?? entry.kind}</code></dd>
+        <dt>默认端点</dt>
+        <dd><code>{spec?.endpoint_url ?? entry.endpoint_url}</code></dd>
+        <dt>认证方式</dt>
+        <dd><code>{entry.auth_type === "oauth" ? "OAuth 2.0 授权码" : "AES-256-GCM 个人令牌托管"}</code></dd>
+        {spec?.token_hint && (
+          <>
+            <dt>接入提示</dt>
+            <dd>{spec.token_hint}</dd>
+          </>
+        )}
+      </dl>
+      {raw && json && <pre>{json}</pre>}
+      <div className="detail__acts">
+        <button
+          type="button"
+          className="button"
+          disabled={!json}
+          onClick={() => json && downloadText(`${entry.slug}.json`, json, "application/json")}
+        >
+          下载 {entry.slug}.json
+        </button>
+        <button type="button" className="link plain" disabled={!json} onClick={() => setRaw((v) => !v)}>
+          {raw ? "收起 JSON" : "查看 JSON"}
+        </button>
+        <a className="link" href={`${HUB_BLOB_BASE}/${entry.path}`}>在 GitHub 上查看</a>
+      </div>
+    </div>
+  );
+}
+
 export function Hub({ hub }: { hub: HubState }) {
   const [open, setOpen] = useState<string | null>(null);
   const toggle = (key: string) => setOpen((o) => (o === key ? null : key));
 
   const usedBy: Record<string, string> = {};
   hub.catalog.bots.forEach((b) => hub.specs[b.id]?.skills.forEach((s) => (usedBy[s.name] = b.name)));
+  const mcpEntries = hub.catalog.mcp ?? [];
 
   return (
     <section className="hub wrap grid" id="hub" aria-labelledby="hub-title">
       <div className="hub__col">
-        <h2 id="hub-title" data-reveal>岗位与技能集市</h2>
+        <h2 id="hub-title" data-reveal>岗位、技能与 MCP 集市</h2>
         <p className="hub__lead" data-reveal style={d(80)}>
-          每个岗位是一份可审阅的 JSON，每项技能是一页 Markdown。点开任意一行读原文、下载后导入 VBot 工作台，同事当天上岗；你也可以把调教好的同事脱敏后导出，提交回集市。
+          每个岗位是一份可审阅的 JSON，每项技能是一页 Markdown，每款外部系统连接是一份声明式 MCP 清单。点开任意一行读原文、下载或直接由控制面同步，同事当天上岗。
         </p>
 
         <p className="hub__group" data-reveal>岗位</p>
@@ -143,6 +200,37 @@ export function Hub({ hub }: { hub: HubState }) {
             );
           })}
         </div>
+
+        {mcpEntries.length > 0 && (
+          <>
+            <p className="hub__group" data-reveal>MCP 与外部连接</p>
+            <div role="list">
+              {mcpEntries.map((m, i) => {
+                const key = `mcp:${m.slug}`;
+                const isOpen = open === key;
+                return (
+                  <div role="listitem" key={m.slug}>
+                    <button
+                      type="button"
+                      className="item"
+                      aria-expanded={isOpen}
+                      aria-controls={`mcp-${m.slug}`}
+                      onClick={() => toggle(key)}
+                      data-reveal
+                      style={d(i * 50)}
+                    >
+                      <i className="mcp" />
+                      <b>{m.title}</b>
+                      <span className="val">{m.auth_type === "oauth" ? "OAuth" : m.kind}</span>
+                      <span className="desc">{m.description}</span>
+                    </button>
+                    {isOpen && <McpDetail entry={m} />}
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
 
         <p className="hub__state">
           {hub.live ? "已同步 vbot-hub 最新目录。" : "显示的是内置快照，正在从 vbot-hub 同步。"}{" "}

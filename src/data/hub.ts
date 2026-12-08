@@ -1,9 +1,16 @@
-import type { BotSpecPackage, CatalogBotEntry, CatalogSkillEntry, HubCatalog } from "./hubSnapshot";
+import type {
+  BotSpecPackage,
+  CatalogBotEntry,
+  CatalogMcpEntry,
+  CatalogSkillEntry,
+  HubCatalog,
+  McpSpecPackage,
+} from "./hubSnapshot";
 
 export const RAW_HUB_BASE = "https://raw.githubusercontent.com/curu-labs/vbot-hub/main";
 export const HUB_BLOB_BASE = "https://github.com/curu-labs/vbot-hub/blob/main";
 
-export type { BotSpecPackage, CatalogBotEntry, CatalogSkillEntry, HubCatalog };
+export type { BotSpecPackage, CatalogBotEntry, CatalogMcpEntry, CatalogSkillEntry, HubCatalog, McpSpecPackage };
 
 /** Shorter skill descriptions for the list; the full text stays in the snapshot and the hub. */
 export const SKILL_SHORT: Record<string, string> = {

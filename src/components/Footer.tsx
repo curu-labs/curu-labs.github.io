@@ -53,7 +53,9 @@ export function Footer() {
         <span>Curu Labs，开源 AI 工程实验室</span>
         <nav aria-label="仓库">
           <a className="link" href="https://github.com/curu-labs">GitHub</a>
-          <a className="link" href="https://github.com/curu-labs/vbot">vbot</a>
+          <a className="link" href="https://github.com/curu-labs/vbot-app">vbot-app</a>
+          <a className="link" href="https://github.com/curu-labs/vbot-controld">vbot-controld</a>
+          <a className="link" href="https://github.com/curu-labs/vcoder-cloud">vcoder-cloud</a>
           <a className="link" href="https://github.com/curu-labs/vbot-hub">vbot-hub</a>
           <a className="link" href="https://github.com/curu-labs/vbot-deploy">vbot-deploy</a>
         </nav>

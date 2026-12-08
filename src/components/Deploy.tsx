@@ -3,8 +3,8 @@ import { type CSSProperties, useEffect, useRef, useState } from "react";
 type Mode = "local" | "compose";
 
 const NOTE: Record<Mode, string> = {
-  local: "单机 SQLite 加本地进程执行器，适合先跑通任务与审批的完整闭环。",
-  compose: "带 PostgreSQL、Redis 和 provisionerd，每位用户一台会休眠的持久云工作区。",
+  local: "纯 Go 办公控制面 vbot-controld 搭配 Tauri 2 桌面客户端 vbot-app，单机 SQLite 即可跑通完整闭环。",
+  compose: "带 PostgreSQL、Redis、provisionerd 与 vcoder-cloudd，支持持久轻办公云电脑与 K8s Coder 联动。",
 };
 
 const slugify = (s: string) =>
@@ -13,25 +13,27 @@ const slugify = (s: string) =>
 function commandFor(mode: Mode, name: string) {
   const slug = slugify(name);
   return mode === "local"
-    ? `git clone https://github.com/curu-labs/vbot.git
-cd vbot
-pnpm install --frozen-lockfile && pnpm build
-cargo build --locked --manifest-path crates/Cargo.toml -p vcoder-runner
-go -C cloud build -o bin/bot-controld ./cmd/bot-controld
-
-mkdir -p data
-./cloud/bin/bot-controld \\
+    ? `# 1. 启动纯 Go 办公控制面（同步 vbot-hub 声明式 MCP 目录）
+git clone https://github.com/curu-labs/vbot-hub.git
+git clone https://github.com/curu-labs/vbot-controld.git
+cd vbot-controld && mkdir -p data
+go build -o bin/bot-controld ./cmd/bot-controld
+./bin/bot-controld \\
   -addr 127.0.0.1:8787 \\
   -db ./data/${slug}.sqlite \\
+  -hub-mcp-dir ../vbot-hub/mcp \\
   -sandbox-driver local \\
-  -sandbox-runner-bin ./crates/target/debug/vcoder-runner \\
-  -web-dist ./apps/desktop-web/dist \\
-  -dev-sso`
+  -dev-sso
+
+# 2. 启动原生桌面工作台（内嵌本机 Rust vcoder-runner）
+git clone https://github.com/curu-labs/vbot-app.git
+cd vbot-app && pnpm install --frozen-lockfile
+pnpm start:app`
     : `git clone https://github.com/curu-labs/vbot-deploy.git
 cd vbot-deploy/compose
 
 cp .env.example .env
-# 用 openssl rand -hex 32 生成密钥，填好 OIDC 参数
+# 用 openssl rand -hex 32 生成密钥，填好 OIDC 与 K8s Coder 地址
 
 mkdir -p /var/lib/vbot/machines
 COMPOSE_PROJECT_NAME=${slug} docker compose up -d`;

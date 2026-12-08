@@ -47,10 +47,42 @@ export interface CatalogSkillEntry {
   sha256: string;
 }
 
+export interface CatalogMcpEntry {
+  app_id: string;
+  slug: string;
+  title: string;
+  description: string;
+  kind: string;
+  auth_type: string;
+  endpoint_url: string;
+  path: string;
+  sha256: string;
+}
+
+export interface McpSpecPackage {
+  app_id: string;
+  slug: string;
+  title: string;
+  description: string;
+  kind: string;
+  auth_type: string;
+  endpoint_url: string;
+  oauth_authorize_url?: string;
+  oauth_token_url?: string;
+  oauth_token_body?: string;
+  oauth_scopes?: string;
+  token_header?: string;
+  token_prefix?: string;
+  token_hint?: string;
+  headers?: Record<string, string>;
+  enabled: boolean;
+}
+
 export interface HubCatalog {
   version: number;
   bots: CatalogBotEntry[];
   skills: CatalogSkillEntry[];
+  mcp?: CatalogMcpEntry[];
 }
 
 export const FALLBACK_CATALOG: HubCatalog = {
@@ -199,6 +231,107 @@ export const FALLBACK_CATALOG: HubCatalog = {
       "description": "沉淀可复用技能 SOP 的编写规范：何时以及如何用 skill_save 为用户保存高质量技能",
       "path": "skills/write-skill.md",
       "sha256": "0d2a099057ecbf0bb4f58cb2b61323f91fd7b79483911840f486e56581366a2d"
+    }
+  ],
+  "mcp": [
+    {
+      "app_id": "builtin-coder",
+      "slug": "coder",
+      "title": "K8s Coder",
+      "description": "连接个人常驻 K8s Coder 远程研发工作区，供办公同事向 VCoder Cloud 派发独立 Git Worktree 编程任务并一键跳转 Web IDE",
+      "kind": "coder",
+      "auth_type": "token",
+      "endpoint_url": "https://coder.example.com",
+      "path": "mcp/coder.json",
+      "sha256": "5237fa094f09ade1f9473b77b9e9f8eb03b29863e1bbc85c992a0b2087abb5bd"
+    },
+    {
+      "app_id": "builtin-confluence",
+      "slug": "confluence",
+      "title": "Confluence",
+      "description": "搜索和读取 Confluence 知识库页面、评论与架构文档，新建或修改页面需用户批准",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "http://confluence-mcp/mcp",
+      "path": "mcp/confluence.json",
+      "sha256": "0504527c443c46f3be3b43a012a49b47692e800fcda0c3af7698eb035904da2e"
+    },
+    {
+      "app_id": "builtin-feishu",
+      "slug": "feishu",
+      "title": "飞书云文档",
+      "description": "读取、搜索、创建与更新飞书云文档/知识库及评论（支持 OAuth 授权登录，写操作默认需审批）",
+      "kind": "mcp_http",
+      "auth_type": "oauth",
+      "endpoint_url": "https://mcp.feishu.cn/mcp",
+      "path": "mcp/feishu.json",
+      "sha256": "2184a47cd6e2c38a9f7441057c71b318d54bd8a858fc1d9422d62f865966c7ff"
+    },
+    {
+      "app_id": "builtin-gitea",
+      "slug": "gitea",
+      "title": "Gitea",
+      "description": "读取自建或云端 Gitea 仓库、PR Diff、行内评审线程收口与受控分支推送",
+      "kind": "gitea",
+      "auth_type": "token",
+      "endpoint_url": "https://gitea.cn/api/v1",
+      "path": "mcp/gitea.json",
+      "sha256": "242756aa7a6e193d259dcabf843d6f48a70ed06c8c8a9cf1afc29afae579c0b7"
+    },
+    {
+      "app_id": "builtin-github",
+      "slug": "github",
+      "title": "GitHub",
+      "description": "读取仓库、Issue 与 Pull Request；支持零密钥进沙箱的 PR 评审与 swe/* 分支提审（亦可启用 GitHub 设备码登录）",
+      "kind": "github",
+      "auth_type": "token",
+      "endpoint_url": "https://api.github.com",
+      "path": "mcp/github.json",
+      "sha256": "a9bb1fe12353c3479969cb0953085211440f45086dda0983fd7735ec948182d3"
+    },
+    {
+      "app_id": "builtin-jira",
+      "slug": "jira",
+      "title": "Jira",
+      "description": "查询 Jira 项目、工作项、看板与迭代进度，创建或修改工作项需用户批准",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "http://jira-mcp/mcp",
+      "path": "mcp/jira.json",
+      "sha256": "170302f12814da032f4328a855be3bf53c7436b5c33ededd4283234cd6c4d64b"
+    },
+    {
+      "app_id": "builtin-plane",
+      "slug": "plane",
+      "title": "Plane",
+      "description": "管理 Plane 项目、工作项、迭代周期与模块，写操作默认需用户审批确认",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "https://mcp.plane.so/http/mcp",
+      "path": "mcp/plane.json",
+      "sha256": "a8a63f980a259badc37f23df6adab7ca5f5983aeef1c6e1adac96204055a0220"
+    },
+    {
+      "app_id": "builtin-postman",
+      "slug": "postman",
+      "title": "Postman",
+      "description": "查询与维护 Postman API 集合、环境变量与接口规范，写操作需用户批准",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "https://mcp.postman.com/mcp",
+      "path": "mcp/postman.json",
+      "sha256": "0afa9e5d5a165d222dfba387d9278014c788ae2e75d6d60f0bf9b1e28c4f6a2c"
+    },
+    {
+      "app_id": "builtin-rancher",
+      "slug": "rancher",
+      "title": "Rancher",
+      "description": "查询与管理 Rancher Kubernetes 集群和工作负载，默认开启审批保护",
+      "kind": "mcp_http",
+      "auth_type": "token",
+      "endpoint_url": "https://mock.rancher.mcp",
+      "path": "mcp/rancher.json",
+      "sha256": "1f45d76c830686ca427b52f583aedb9c8753636df9be5ff7fa0893202401b7fc"
     }
   ]
 };
@@ -474,4 +607,131 @@ export const FALLBACK_SKILL_MARKDOWN: Record<string, string> = {
   "playtest-onboarding": "---\nname: playtest-onboarding\ndescription: 浏览器走查与验收规范：用 browser_* 快照驱动页面验证，遇登录或验证码立即请求人工接管\n---\n\n1. 使用 `browser_open` 与 `browser_snapshot` 获取可交互元素编号（`[e1]`），配合 `browser_click` / `browser_type` / `browser_upload` / `browser_tabs` 完成端到端走查。\n2. 关键步骤调用 `browser_screenshot` 留存证据，并通过 `deliver_file` 交付验收报告。\n3. 一旦遇到 SSO 登录框、双因素认证或任何 CAPTCHA 人机验证，严禁尝试绕过，立即调用 `request_takeover` 请用户接管桌面。\n",
   "swe-onboarding": "---\nname: swe-onboarding\ndescription: SWE 工程师与 VCoder Cloud 作业规范：唤醒个人常驻 K8s Coder 工作区、隔离 Git Worktree 编码并提审 PR\n---\n\n1. 若尚未授权 K8s Coder 应用，先调用 `app_connect(app=\"coder\")` 或 `app_grant(app=\"coder\")` 请用户授权个人 Coder 令牌。\n2. 调用 `coder_workspaces_list` 确认用户常驻 Coder 主工作区与仓库路径（如 `workspace/my-repo`），严禁新建或销毁 Coder Workspace。\n3. 调用 `vcoder_task_dispatch` 将编码与测试任务派发给 `vcoder-cloud`（自动按需唤醒休眠工作区并在 `~/.vcoder/worktrees/<repo>-<task_id>` 隔离执行，绝不污染主开发目录），随后调用 `wait_for(event=\"vcoder_task\", process_id=task_id)` 零占用挂起等待完成。\n4. 任务完成后汇总测试结果、PR 提案与 Coder Web IDE / VS Code 深链交付用户审阅。\n",
   "write-skill": "---\nname: write-skill\ndescription: 沉淀可复用技能 SOP 的编写规范：何时以及如何用 skill_save 为用户保存高质量技能\n---\n\n1. 当你与用户共同跑通了一套可复用的多步流程（如特定仓库发版检查、周报汇总口径、特定环境排障步骤），可提议用 `skill_save` 沉淀为技能。\n2. `name` 使用小写英文与连字符（如 `weekly-release-check`），`description` 用一句话写明触发时机，`body` 只写可复用步骤与约束，严禁写入任何 Token、密码或内网密钥。\n"
+};
+
+export const FALLBACK_MCP_SPECS: Record<string, McpSpecPackage> = {
+  "coder": {
+    "app_id": "builtin-coder",
+    "slug": "coder",
+    "title": "K8s Coder",
+    "description": "连接个人常驻 K8s Coder 远程研发工作区，供办公同事向 VCoder Cloud 派发独立 Git Worktree 编程任务并一键跳转 Web IDE",
+    "kind": "coder",
+    "auth_type": "token",
+    "endpoint_url": "https://coder.example.com",
+    "token_header": "Coder-Session-Token",
+    "token_prefix": "",
+    "token_hint": "在 Coder → Account → Tokens 创建个人访问令牌粘贴至此（遵循 Coder 自身权限与配额）",
+    "enabled": true
+  },
+  "confluence": {
+    "app_id": "builtin-confluence",
+    "slug": "confluence",
+    "title": "Confluence",
+    "description": "搜索和读取 Confluence 知识库页面、评论与架构文档，新建或修改页面需用户批准",
+    "kind": "mcp_http",
+    "auth_type": "token",
+    "endpoint_url": "http://confluence-mcp/mcp",
+    "token_header": "Authorization",
+    "token_prefix": "Token ",
+    "token_hint": "在 Confluence → 设置 → 个人访问令牌 创建令牌粘贴至此",
+    "enabled": true
+  },
+  "feishu": {
+    "app_id": "builtin-feishu",
+    "slug": "feishu",
+    "title": "飞书云文档",
+    "description": "读取、搜索、创建与更新飞书云文档/知识库及评论（支持 OAuth 授权登录，写操作默认需审批）",
+    "kind": "mcp_http",
+    "auth_type": "oauth",
+    "endpoint_url": "https://mcp.feishu.cn/mcp",
+    "token_header": "X-Lark-MCP-UAT",
+    "token_prefix": "",
+    "headers": {
+      "X-Lark-MCP-Allowed-Tools": "fetch-doc,search-doc,list-docs,get-comments,create-doc,update-doc,add-comments,fetch-file,get-user,search-user"
+    },
+    "oauth_authorize_url": "https://accounts.feishu.cn/open-apis/authen/v1/authorize",
+    "oauth_token_url": "https://open.feishu.cn/open-apis/authen/v2/oauth/token",
+    "oauth_token_body": "json",
+    "oauth_scopes": "docx:document:readonly docx:document:create docx:document:write_only wiki:node:read search:docs:read offline_access",
+    "token_hint": "在飞书开放平台自建应用开通云文档权限并配置回调地址后，填入 App ID 与 App Secret 发起登录授权（或直接填入 UAT 令牌）",
+    "enabled": true
+  },
+  "gitea": {
+    "app_id": "builtin-gitea",
+    "slug": "gitea",
+    "title": "Gitea",
+    "description": "读取自建或云端 Gitea 仓库、PR Diff、行内评审线程收口与受控分支推送",
+    "kind": "gitea",
+    "auth_type": "token",
+    "endpoint_url": "https://gitea.cn/api/v1",
+    "token_header": "Authorization",
+    "token_prefix": "",
+    "token_hint": "在 Gitea → 设置 → 应用 → 生成新令牌（勾选 repo / issue / pull_request）粘贴至此",
+    "enabled": true
+  },
+  "github": {
+    "app_id": "builtin-github",
+    "slug": "github",
+    "title": "GitHub",
+    "description": "读取仓库、Issue 与 Pull Request；支持零密钥进沙箱的 PR 评审与 swe/* 分支提审（亦可启用 GitHub 设备码登录）",
+    "kind": "github",
+    "auth_type": "token",
+    "endpoint_url": "https://api.github.com",
+    "token_header": "Authorization",
+    "token_prefix": "Bearer ",
+    "token_hint": "在 GitHub → Settings → Developer settings → Personal access tokens 创建令牌粘贴至此（或使用设备码登录）",
+    "enabled": true
+  },
+  "jira": {
+    "app_id": "builtin-jira",
+    "slug": "jira",
+    "title": "Jira",
+    "description": "查询 Jira 项目、工作项、看板与迭代进度，创建或修改工作项需用户批准",
+    "kind": "mcp_http",
+    "auth_type": "token",
+    "endpoint_url": "http://jira-mcp/mcp",
+    "token_header": "Authorization",
+    "token_prefix": "Token ",
+    "token_hint": "在 Jira → 个人资料 → 个人访问令牌 创建令牌粘贴至此（部署后管理员可配置内网 Jira MCP 地址）",
+    "enabled": true
+  },
+  "plane": {
+    "app_id": "builtin-plane",
+    "slug": "plane",
+    "title": "Plane",
+    "description": "管理 Plane 项目、工作项、迭代周期与模块，写操作默认需用户审批确认",
+    "kind": "mcp_http",
+    "auth_type": "token",
+    "endpoint_url": "https://mcp.plane.so/http/mcp",
+    "token_header": "Authorization",
+    "token_prefix": "Bearer ",
+    "token_hint": "在 Plane → 个人设置 → API 令牌 → 创建个人访问令牌粘贴至此",
+    "enabled": true
+  },
+  "postman": {
+    "app_id": "builtin-postman",
+    "slug": "postman",
+    "title": "Postman",
+    "description": "查询与维护 Postman API 集合、环境变量与接口规范，写操作需用户批准",
+    "kind": "mcp_http",
+    "auth_type": "token",
+    "endpoint_url": "https://mcp.postman.com/mcp",
+    "token_header": "Authorization",
+    "token_prefix": "Bearer ",
+    "token_hint": "在 Postman → Settings → API Keys 生成 PMAK-... 密钥粘贴至此",
+    "enabled": true
+  },
+  "rancher": {
+    "app_id": "builtin-rancher",
+    "slug": "rancher",
+    "title": "Rancher",
+    "description": "查询与管理 Rancher Kubernetes 集群和工作负载，默认开启审批保护",
+    "kind": "mcp_http",
+    "auth_type": "token",
+    "endpoint_url": "https://mock.rancher.mcp",
+    "token_header": "R_token",
+    "token_prefix": "",
+    "token_hint": "在 Rancher → API & Keys 生成个人 Bearer Token 粘贴至此",
+    "enabled": true
+  }
 };

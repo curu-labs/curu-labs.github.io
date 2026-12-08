@@ -211,6 +211,7 @@ code, pre { font-family: var(--mono); }
 .item { display: grid; grid-template-columns: 16px 1fr auto; column-gap: 10px; row-gap: 2px; align-items: baseline; padding-block: 9px; text-decoration: none; }
 .item i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); transform: translateY(1px); align-self: start; margin-top: 0.42em; }
 .item i.skill { background: var(--field-1); }
+.item i.mcp { background: transparent; border: 2px solid var(--accent); box-sizing: border-box; }
 .item b { font-weight: 500; }
 .item .desc { grid-column: 2 / 4; color: var(--muted); font-size: var(--step-small); max-width: 42em; }
 .item .val { color: var(--muted); font-size: var(--step-small); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }

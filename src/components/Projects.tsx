@@ -15,14 +15,14 @@ const Bar = ({ left, right }: { left: string; right: string }) => (
 
 const OPEN: Project[] = [
   {
-    id: "vbot",
-    name: "VBot",
-    kind: "7×24 轻办公云电脑与团队工作台",
-    value: "桌面、网页、飞书",
-    href: "https://github.com/curu-labs/vbot",
+    id: "vbot-app",
+    name: "VBot App",
+    kind: "原生桌面工作台与内嵌本机执行器",
+    value: "Tauri 2、React",
+    href: "https://github.com/curu-labs/vbot-app",
     fragment: (
       <>
-        <Bar left="VBot 花名册" right="轻办公云电脑" />
+        <Bar left="VBot 花名册" right="桌面工作台" />
         <ul>
           <li><span>首席助理</span><span>已交付周报.md</span></li>
           <li><span>SWE 工程师</span><span>Coder 等你批准</span></li>
@@ -31,6 +31,25 @@ const OPEN: Project[] = [
           <li><span>体验走查测试员</span><span>云桌面空闲</span></li>
           <li><span>飞书外勤管家</span><span>外出模式</span></li>
         </ul>
+      </>
+    ),
+  },
+  {
+    id: "vbot-controld",
+    name: "vbot-controld",
+    kind: "7×24 轻办公 AI 同事纯 Go 控制面",
+    value: "纯 Go、云电脑、飞书",
+    href: "https://github.com/curu-labs/vbot-controld",
+    fragment: (
+      <>
+        <Bar left="bot-controld" right="无状态多 Pod" />
+        <pre>
+          <span className="c"># 100% 纯 Go 控制面，零前端静态耦合</span>{"\n"}
+          <span className="k">Loop</span>     轻办公同事 + 检查点零协程挂起{"\n"}
+          <span className="k">Machine</span>  每用户 5Gi 持久云电脑，30m 休眠{"\n"}
+          <span className="k">Vault</span>    AES-256-GCM，准备期零解密读取{"\n"}
+          <span className="k">Catalog</span>  启动同步 vbot-hub/mcp/*.json
+        </pre>
       </>
     ),
   },
@@ -56,12 +75,12 @@ const OPEN: Project[] = [
   {
     id: "hub",
     name: "VBot Hub",
-    kind: "岗位模板与技能集市",
-    value: "8 岗位，9 技能",
+    kind: "岗位模板、技能与 MCP 集市",
+    value: "8 岗位，9 技能，9 连接",
     href: "https://github.com/curu-labs/vbot-hub",
     fragment: (
       <>
-        <Bar left="bots/swe-engineer.json" right="vcoderbot.grok/1" />
+        <Bar left="bots/ · skills/ · mcp/" right="vbot-hub" />
         <pre>
           {"{\n  "}<span className="k">"name"</span>: <span className="s">"SWE 工程师"</span>,
           {"\n  "}<span className="k">"role"</span>: <span className="s">"swe"</span>,
@@ -69,7 +88,7 @@ const OPEN: Project[] = [
           {"\n  "}<span className="k">"require_rules"</span>: [
           {"\n    "}<span className="s">{'"git\\\\s+push"'}</span>,
           {"\n    "}<span className="s">{'"git\\\\s+reset\\\\s+--hard"'}</span>
-          {"\n  ],\n  "}<span className="k">"tools_allowlist"</span>: [<span className="s">"Read"</span>, <span className="s">"Edit"</span>, <span className="s">"Bash"</span>, …]
+          {"\n  ],\n  "}<span className="k">"mcp_catalog"</span>: [<span className="s">"coder"</span>, <span className="s">"github"</span>, <span className="s">"plane"</span>, …]
           {"\n}"}
         </pre>
       </>
@@ -178,7 +197,7 @@ const ALL = [...OPEN, ...MIGRATING];
 const INLINE_ON_PHONE = new Set(OPEN.map((p) => p.id));
 
 export function Projects() {
-  const [current, setCurrent] = useState("vbot");
+  const [current, setCurrent] = useState("vbot-app");
   const [y, setY] = useState(0);
   const colRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
