@@ -56,6 +56,7 @@ export function Footer() {
           <a className="link" href="https://github.com/curu-labs/vbot-app">vbot-app</a>
           <a className="link" href="https://github.com/curu-labs/vbot-controld">vbot-controld</a>
           <a className="link" href="https://github.com/curu-labs/vcoder-cloud">vcoder-cloud</a>
+          <a className="link" href="https://github.com/curu-labs/agent-core">agent-core</a>
           <a className="link" href="https://github.com/curu-labs/vbot-hub">vbot-hub</a>
           <a className="link" href="https://github.com/curu-labs/vbot-deploy">vbot-deploy</a>
         </nav>

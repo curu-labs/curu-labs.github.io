@@ -73,6 +73,25 @@ const OPEN: Project[] = [
     ),
   },
   {
+    id: "agent-core",
+    name: "agent-core",
+    kind: "两套控制面共用的 Agent 内核与执行器",
+    value: "Go、Rust、agent-rpc",
+    href: "https://github.com/curu-labs/agent-core",
+    fragment: (
+      <>
+        <Bar left="agent-core" right="v0.1.0" />
+        <pre>
+          <span className="c"># 一个 Tag，Go 模块、Rust crate、Runner 同版发布</span>{"\n"}
+          <span className="k">loop</span>     Agent Loop，office / swe 两种场景{"\n"}
+          <span className="k">policy</span>   高危命令审批与污点态拦截{"\n"}
+          <span className="k">crates</span>   vcoder-runner 同构执行器{"\n"}
+          <span className="k">specs</span>    agent-rpc 契约与黄金样本
+        </pre>
+      </>
+    ),
+  },
+  {
     id: "hub",
     name: "VBot Hub",
     kind: "岗位模板、技能与 MCP 集市",
