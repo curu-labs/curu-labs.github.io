@@ -56,7 +56,7 @@ export function Footer() {
         <div className="footer-main">
           <div>
             <Brand />
-            <p>研究人和 AI 怎样一起做软件。</p>
+            <p>独立 AI 工程实验室</p>
           </div>
           <nav aria-label="使用项目">
             <h2>开始使用</h2>
@@ -73,14 +73,14 @@ export function Footer() {
           <nav aria-label="联系与参与">
             <h2>联系与参与</h2>
             <a href={ORG}>GitHub <Arrow direction="upRight" /></a>
-            <a href={ORG + "/vbot-app/issues"}>反馈 VBot 问题 <Arrow direction="upRight" /></a>
-            <a href={ORG + "/curu-labs.github.io/issues"}>联系网站维护者 <Arrow direction="upRight" /></a>
+            <a href={ORG + "/vbot-app/issues"}>报告 VBot 问题 <Arrow direction="upRight" /></a>
+            <a href={ORG + "/curu-labs.github.io/issues"}>网站意见与勘误 <Arrow direction="upRight" /></a>
           </nav>
         </div>
         <div className="colophon">
           <span>© 2026 Curu Labs</span>
           <a href={ORG + "/curu-labs.github.io"}>网站源码 · MIT</a>
-          <a href="/about/#credits">图片与影像署名</a>
+          <a href="/about/#credits">图片与视频来源</a>
         </div>
       </div>
     </footer>

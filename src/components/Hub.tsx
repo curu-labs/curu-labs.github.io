@@ -1,4 +1,5 @@
 import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { catalogCopy } from "../data/catalogCopy";
 import { botSummary, downloadText, HUB_BLOB_BASE } from "../data/hub";
 import type { CatalogBotEntry, CatalogMcpEntry, CatalogSkillEntry, McpSpecPackage } from "../data/hubSnapshot";
 import { fetchMcpSpec, fetchSkillMarkdown, type HubState } from "../data/useHub";
@@ -13,6 +14,7 @@ interface CatalogItem {
   id: string;
   name: string;
   description: string;
+  summary: string;
   meta: string;
   detail: ReactNode;
 }
@@ -41,10 +43,10 @@ function FilePanel({ path, text, children }: { path: string; text?: string | nul
             {raw ? "收起 JSON" : "查看 JSON"}
           </button>
         )}
-        <a href={`${HUB_BLOB_BASE}/${path}`}>在 GitHub 上查看 <Arrow direction="upRight" /></a>
+        <a href={`${HUB_BLOB_BASE}/${path}`}>在 GitHub 查看原文 <Arrow direction="upRight" /></a>
       </div>
-      {text == null && <p role="status">正在读取文件…</p>}
-      {text === "" && <p role="status">暂时无法读取文件，请通过上方链接查看原文。</p>}
+      {text == null && <p role="status">正在加载 {file}…</p>}
+      {text === "" && <p role="status">文件加载失败。你可以在 GitHub 查看原文。</p>}
       {text && (markdown || raw) && <pre tabIndex={0} aria-label={file}>{text}</pre>}
       {children}
     </div>
@@ -58,10 +60,10 @@ function BotDetail({ entry, hub }: { entry: CatalogBotEntry; hub: HubState }) {
     <FilePanel path={entry.path} text={JSON.stringify(spec, null, 2)}>
       <dl>
         <dt>审批规则</dt>
-        <dd>{spec.require_rules?.length ? spec.require_rules.map((r) => <code key={r}>{r}</code>) : "未设置"}</dd>
+        <dd>{spec.require_rules?.length ? spec.require_rules.map((r) => <code key={r}>{r}</code>) : "该岗位未另设审批规则"}</dd>
         <dt>工具权限</dt>
         <dd>
-          {spec.tools_allowlist?.map((t) => <code key={t}>{t}</code>) ?? "未限定工具范围"}
+          {spec.tools_allowlist?.map((t) => <code key={t}>{t}</code>) ?? "该岗位未单独限制工具范围"}
           {spec.tools_allowlist?.length === 0 && "无"}
         </dd>
         {spec.routines?.length > 0 && (
@@ -121,8 +123,8 @@ function McpDetail({ entry }: { entry: CatalogMcpEntry }) {
         <dd><code>{spec?.endpoint_url ?? entry.endpoint_url}</code></dd>
         <dt>认证方式</dt>
         <dd>{entry.auth_type === "oauth" ? "OAuth 2.0" : "个人访问令牌"}</dd>
-        <dt>接入提示</dt>
-        <dd>请在自己的 VBot 工作台配置凭据。本站不接收令牌或密钥。</dd>
+        <dt>如何连接</dt>
+        <dd>请在自己的 VBot 工作台完成授权。这里无需填写令牌或密钥。</dd>
       </dl>
     </FilePanel>
   );
@@ -141,7 +143,7 @@ function catalogItems(hub: HubState): CatalogItem[] {
       kind: "岗位",
       id: `bot-${bot.id}`,
       name: bot.name,
-      description: bot.description,
+      ...catalogCopy(bot),
       meta: botSummary(bot, hub.specs[bot.id]),
       detail: <BotDetail entry={bot} hub={hub} />,
     })),
@@ -149,7 +151,7 @@ function catalogItems(hub: HubState): CatalogItem[] {
       kind: "技能",
       id: `skill-${skill.name}`,
       name: skill.name,
-      description: skill.description,
+      ...catalogCopy(skill),
       meta: usedBy.get(skill.name) ?? "通用",
       detail: <SkillDetail key={skill.sha256} entry={skill} />,
     })),
@@ -157,7 +159,7 @@ function catalogItems(hub: HubState): CatalogItem[] {
       kind: "MCP",
       id: `mcp-${entry.slug}`,
       name: entry.title,
-      description: entry.description,
+      ...catalogCopy(entry),
       meta: entry.auth_type === "oauth" ? "OAuth 2.0" : "访问令牌",
       detail: <McpDetail key={entry.sha256} entry={entry} />,
     })),
@@ -173,8 +175,8 @@ export function Hub({ hub }: { hub: HubState }) {
   const results = useRef<HTMLUListElement>(null);
 
   const terms = query.trim().toLowerCase().split(/\s+/);
-  const matches = catalogItems(hub).filter(({ kind, name, description, meta, id }) => {
-    const haystack = [kind, name, description, meta, id].join(" ").toLowerCase();
+  const matches = catalogItems(hub).filter(({ kind, name, summary, description, meta, id }) => {
+    const haystack = [kind, name, summary, description, meta, id].join(" ").toLowerCase();
     return terms.every((t) => haystack.includes(t));
   });
   const group = (f: Filter) => f === "全部" ? matches : matches.filter((item) => item.kind === f);
@@ -218,9 +220,9 @@ export function Hub({ hub }: { hub: HubState }) {
       <div className="catalog-heading">
         <div>
           <h1 id="hub-title">VBot Hub</h1>
-          <p>查看岗位权限和审批规则，下载技能和 MCP 连接配置。</p>
+          <p>展开岗位，查看工具权限和审批规则。岗位模板、技能和 MCP 连接配置都能单独下载。</p>
         </div>
-        <a href={ORG + "/vbot-hub"}>查看源仓库 <Arrow direction="upRight" /></a>
+        <a href={ORG + "/vbot-hub"}>查看 GitHub 仓库 <Arrow direction="upRight" /></a>
       </div>
 
       <div className="catalog-toolbar">
@@ -280,7 +282,7 @@ export function Hub({ hub }: { hub: HubState }) {
               >
                 <span className="catalog-kind">{item.kind}</span>
                 <strong>{item.name}</strong>
-                <span className="catalog-description">{item.description}</span>
+                <span className="catalog-description">{item.summary}</span>
                 <span className="catalog-meta">{item.meta}</span>
                 <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
                   <path d="M2 9h14" />
@@ -294,14 +296,14 @@ export function Hub({ hub }: { hub: HubState }) {
       </ul>
       {items.length === 0 && (
         <div className="catalog-empty">
-          <p>没有符合条件的{filter === "全部" ? "条目" : filter}。</p>
+          <p>没有找到匹配的条目。试试其他关键词或分类。</p>
           <button type="button" onClick={() => { update("全部", ""); search.current?.focus(); }}>重置筛选</button>
         </div>
       )}
       <div className="catalog-footer">
         <p role="status">
           {items.length > 0 && `${start + 1}–${start + visible.length} / `}
-          共 {items.length} 项 · {hub.live ? "已同步 GitHub 目录" : "内置目录"}
+          共 {items.length} 项 · {hub.live ? "目录来自 GitHub" : "网站内置目录"}
         </p>
         {pageCount > 1 && (
           <div role="group" aria-label="目录翻页">

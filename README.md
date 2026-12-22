@@ -8,7 +8,7 @@
 
 - [首页](https://curu-labs.ai/)展示三个项目和工程手记。[关于我们](https://curu-labs.ai/about/)介绍实验室、织机插图和参与途径。
 - [VBot](https://curu-labs.ai/vbot/) 和 [VCoder Cloud](https://curu-labs.ai/vcoder-cloud/) 各有独立的操作示例、运行条件和源码入口。
-- [工作台演示](https://curu-labs.ai/demo/)允许访客批准或驳回一次模拟推送。命令实验仅在浏览器内匹配岗位的 `require_rules` 和工具白名单，不执行命令。
+- [工作台演示](https://curu-labs.ai/demo/)允许访客批准或驳回一次模拟的 PR 创建请求。命令实验仅在浏览器内匹配岗位的 `require_rules` 和工具白名单，不执行命令。
 - [资源库](https://curu-labs.ai/hub/)支持分类、搜索、键盘操作和下载。先展示 [vbot-hub 快照](https://github.com/curu-labs/vbot-hub/tree/3e01202355c866b0aef85d17c6965613e1866076)，再读取公开仓库的最新目录。连接凭据由用户在自己的工作台配置。
 - [部署指南](https://curu-labs.ai/start/)提供本机或 Docker Compose 准备命令。命令只下载项目并编译或复制配置。启动服务前还需配置登录和密钥。Kubernetes 用户可在 [Helm Chart 发布工作流](https://github.com/curu-labs/vbot-deploy/actions/workflows/chart-release.yml)查阅发布状态。
 

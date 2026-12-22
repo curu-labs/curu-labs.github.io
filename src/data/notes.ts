@@ -1,84 +1,86 @@
 export const notes = [
   {
     slug: "cloud-desktop",
-    title: "打开云电脑，为什么还要填地址？",
+    title: "接管云电脑，不用再填地址了",
     date: "2026-12-21",
     project: "VBot",
-    summary: "从点击「接管」到看见桌面，工作台要等两次。",
+    summary: "从唤醒机器到连上桌面，中间还要等一个服务启动。",
     sections: [
       {
-        heading: "等电脑醒来，再等桌面就绪",
+        heading: "扫个码，先填地址？",
         paragraphs: [
-          "假设 VBot 在云电脑里打开了一份报表，网页要求你亲自扫码登录。你想接手的就是那个浏览器窗口。旧版工作台却要你先填一个远程桌面地址，哪怕你从没接触过这台机器的配置。",
-          "现在，打开桌面时，工作台先检查云电脑的状态。如果机器正在休眠，就发出唤醒请求，等它恢复运行。接下来还有一段容易忽略的时间差。机器已经启动，提供桌面画面的服务可能还没准备好。",
+          "VBot 在云电脑上打开报表，网页弹出了登录二维码。你点「接管」，旧版工作台却先让你填远程桌面地址。",
+          "工作台已经知道任务在哪台机器上跑。现在点「接管」，它会自己去取地址。如果云电脑在休眠，就先唤醒它。",
         ],
       },
       {
-        heading: "一次连接，一张票据",
+        heading: "机器启动后，还得等桌面",
         paragraphs: [
-          "工作台向控制面申请带票据的临时地址，只加载同一站点下指定路径的桌面。如果服务回答「尚未就绪」，工作台会自动重试，最多五次。等待超过上限，界面会提示稍后重试。",
-          "看到画面也有两种情况。接管者可以用键盘和鼠标操作，旁观者只能看。只读模式下，连按 Tab 键也不会把焦点送进远程桌面。",
+          "云电脑的状态变成「运行中」时，提供桌面画面的服务可能还在启动。这时去取地址，后台可能会返回「尚未就绪」。",
+          "遇到这种情况，工作台最多再试五次。拿到临时地址和票据后，先核对站点和路径，再加载桌面。五次都没等到服务启动，才会提示稍后再试。",
+          "如果选择「旁观」，就只能看画面。即使用 Tab 键切换焦点，也不会把键盘输入送到云电脑上。",
         ],
       },
     ],
     links: [
-      { label: "工作台的连接流程", url: "https://github.com/curu-labs/vbot-app/pull/22" },
-      { label: "控制面的桌面代理", url: "https://github.com/curu-labs/vbot-controld/pull/25" },
+      { label: "工作台如何连接云电脑", url: "https://github.com/curu-labs/vbot-app/pull/22" },
+      { label: "后台如何代理桌面连接", url: "https://github.com/curu-labs/vbot-controld/pull/25" },
     ],
   },
   {
     slug: "git-connections",
-    title: "为什么有两个 GitHub 连接？",
+    title: "两个 GitHub 连接，选哪个？",
     date: "2026-12-16",
     project: "VBot Hub",
-    summary: "从一条代码评审意见，到一个跟进问题，同一个仓库需要不同的工具。",
+    summary: "评审 PR 用 GitHub 就够了。要开 Issue 或改文件，再选 GitHub (MCP)。",
     sections: [
       {
-        heading: "先看任务到哪一步结束",
+        heading: "从评审意见到补测试",
         paragraphs: [
-          "给代码评审员一项任务，检查一个拉取请求有没有遗漏边界条件。它读完改动，发现空列表会让导出失败，于是在对应的代码行下建议补一条测试。到这里，普通 GitHub 连接就够用了。",
-          "如果你还要它把这个问题记到 Issue 里，建一条分支，顺手补上测试，就需要另一组工具。VBot Hub 把这些操作放在 GitHub (MCP) 连接里。Gitea 也有对应的两个入口。",
+          "假设代码评审员在一个 PR 里发现，导出空列表会报错。它建议补一条测试。经你批准，这条意见就能发到 PR 里。用普通的 GitHub 连接就够了。",
+          "要开一个 Issue 跟踪这个问题，或者新建分支把测试补上，就得用 GitHub (MCP)。这个连接还可以查看 Actions 的运行记录。",
         ],
       },
       {
-        heading: "能发评论，也是一种写入",
+        heading: "评论也需要写权限",
         paragraphs: [
-          "把两个入口简单叫作「只读」和「可写」容易误导人。代码评审连接已经可以提交意见。真正影响选择的是，岗位还需不需要改文件、管 Issue 或查看构建记录。",
-          "选好连接后，还要核对账号能访问哪些仓库。自建 Gitea 的用户尤其要留意，清单里的服务地址只是示例，需要换成自己实例提供的地址。",
+          "普通连接可以提交评审意见，叫它「只读」容易让人误会。即使只用它做评审，也要核对账号能访问哪些仓库、能否发表评论。",
+          "Gitea 也分这两种连接。用自建的 Gitea 时，记得把配置里的示例地址换成自己服务器的地址。",
         ],
       },
     ],
     links: [
-      { label: "GitHub 代码评审清单", url: "https://github.com/curu-labs/vbot-hub/blob/main/mcp/github.json" },
-      { label: "GitHub MCP 清单", url: "https://github.com/curu-labs/vbot-hub/blob/main/mcp/github-mcp.json" },
-      { label: "两类连接的合入记录", url: "https://github.com/curu-labs/vbot-hub/pull/5" },
+      { label: "GitHub 评审连接配置", url: "https://github.com/curu-labs/vbot-hub/blob/main/mcp/github.json" },
+      { label: "GitHub MCP 连接配置", url: "https://github.com/curu-labs/vbot-hub/blob/main/mcp/github-mcp.json" },
+      { label: "两种连接的合入记录", url: "https://github.com/curu-labs/vbot-hub/pull/5" },
     ],
   },
   {
     slug: "resume-after-approval",
-    title: "等你批准时，工作区休眠了",
+    title: "点下批准时，工作区已经休眠了",
     date: "2026-12-14",
     project: "VCoder Cloud",
-    summary: "一次提审可能跨过两次进程启动。工作区醒来后，怎么接上原来的任务？",
+    summary: "等回复的进程已经退出，谁来推送分支、创建 PR？",
     sections: [
       {
-        heading: "把等待留给控制面",
+        heading: "一条迟到的回复",
         paragraphs: [
-          "一处登录问题修好了，测试也跑完了。VCoder 把文件差异送来，请你确认是否推送分支、创建拉取请求。你正在开会。等你点下批准，Coder 工作区已经因空闲而休眠，等着接收决定的进程也退出了。",
-          "所以，发出请求时，VCoder Cloud 就把待审批的操作和会话编号一起存进数据库。你的决定有了明确的去处，即使原来的进程已经消失。",
+          "VCoder 发来一份补丁，请你确认能否创建 PR。你晚了半小时才点「批准」。这段时间里，Coder 工作区可能已经休眠，等回复的进程也退出了。",
+          "如果审批请求只存在进程里，这条回复就没处送了。为此，VCoder Cloud 在发出请求时就把提审参数和会话编号写进数据库。",
         ],
       },
       {
-        heading: "原来的文件还在吗？",
+        heading: "工作区醒来以后",
         paragraphs: [
-          "收到批准后，控制面会按需唤醒工作区。如果原进程还在，就把决定交给它。否则，控制面用保存的提审参数和工作树里的改动创建或更新拉取请求，再用原会话编号启动 VCoder，告诉它提审结果。",
-          "这条恢复路径依赖工作区的持久存储。审批记录只说明你同意了哪一步。如果工作树已被清理，光靠一条批准记录，恢复不了那些还没提交的文件。",
+          "收到批准后，后台会按需唤醒工作区。如果原进程还在，后台就把审批结果交还给它。",
+          "如果进程已经退出，后台会读出提审参数，用工作树里的改动创建或更新 PR，再用原来的会话编号启动 VCoder，把结果发回这次会话。",
+          "这一步依赖工作区的持久卷。数据库里存着审批记录，没提交的代码还在工作树里。如果工作树已被清理，单靠审批记录恢复不了那份改动。",
         ],
       },
     ],
     links: [
-      { label: "休眠恢复的实现", url: "https://github.com/curu-labs/vcoder-cloud/pull/3" },
-      { label: "从审批到提审的端到端测试", url: "https://github.com/curu-labs/vcoder-cloud/blob/main/internal/cloudtask/vcoder_e2e_test.go" },
+      { label: "工作区休眠后的恢复逻辑", url: "https://github.com/curu-labs/vcoder-cloud/pull/3" },
+      { label: "从批准到创建 PR 的端到端测试", url: "https://github.com/curu-labs/vcoder-cloud/blob/main/internal/cloudtask/vcoder_e2e_test.go" },
     ],
   },
 ];

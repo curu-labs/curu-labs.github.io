@@ -26,7 +26,7 @@ for (const page of pages) {
     `<meta property="og:image" content="${origin}/media/curu-labs.png" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
-    '<meta property="og:image:alt" content="Curu Labs · 让 AI 动手，把决定留给人。" />',
+    '<meta property="og:image:alt" content="Curu Labs · 测试通过了。要提 PR 吗？" />',
     '<meta name="twitter:card" content="summary_large_image" />',
   ].join("\n    ");
   const body = renderToString(<App page={page} />);
@@ -50,7 +50,7 @@ const items = notes.map(note => {
 });
 await writeFile("dist/feed.xml", xml + `<rss version="2.0"><channel>
   <title>Curu Labs 工程手记</title><link>${origin}/#notes</link>
-  <description>来自 Curu Labs 的工程记录</description><language>zh-CN</language>
+  <description>开发 VBot 和 VCoder Cloud 时遇到的问题和解决办法</description><language>zh-CN</language>
   ${items.join("\n  ")}
 </channel></rss>`);
 

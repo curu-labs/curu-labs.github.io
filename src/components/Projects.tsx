@@ -3,17 +3,17 @@ import { Arrow, ORG } from "./Shell";
 const projects = [
   {
     name: "VBot", kind: "桌面工作台", url: "/vbot/",
-    description: "把巡检、评审和日常跟进交给不同岗位的 AI。需要你确认的操作，集中到一个收件箱。",
+    description: "在桌面上跟进日常巡检和代码评审。需要你确认的操作都在收件箱里。",
     icon: <><rect x="5" y="11" width="34" height="24" rx="4"/><path d="M16 41h12m-6-6v6M9 30h26M22 11V6"/><path className="spot" d="M17 19v4m10-4v4"/><circle cx="22" cy="5" r="2"/></>,
   },
   {
     name: "VCoder Cloud", kind: "云端编程", url: "/vcoder-cloud/",
-    description: "在 Coder 工作区里改代码、跑测试。审阅差异后，决定是否推送分支并提审。",
+    description: "在单独的 Git 工作树里修 bug、跑测试，不影响你手头的改动。",
     icon: <><path d="M12 33a8 8 0 1 1-1.8-15.8A12 12 0 0 1 33.6 16 9 9 0 0 1 33 33"/><path className="spot" d="m16 23-5 5 5 5m12-10 5 5-5 5m-4-12-4 15"/></>,
   },
   {
     name: "VBot Hub", kind: "岗位与技能", url: "/hub/",
-    description: "查看岗位能用哪些工具，下载技能和连接配置，改成适合你团队的版本。",
+    description: "查阅各岗位的工具权限和审批规则。岗位模板、技能和连接配置都可以下载。",
     icon: <><path d="m3 14 19-9 19 9-19 9zM3 30l19 9 19-9"/><path className="spot" d="m3 22 19 9 19-9"/></>,
   },
 ];
@@ -22,7 +22,7 @@ export function Projects() {
   return (
     <section className="wrap" id="work" aria-labelledby="project-title">
       <div className="section-head">
-        <h2 id="project-title">我们的项目</h2>
+        <h2 id="project-title">项目</h2>
         <a href={ORG + "?tab=repositories"}>所有仓库 <Arrow direction="upRight" /></a>
       </div>
       <div className="projects">
@@ -43,27 +43,27 @@ export function Projects() {
 
 const products = {
   vbot: {
-    label: "桌面工作台", name: "VBot", repo: "vbot-app", action: "体验工作台", href: "/demo/",
-    intro: "给每项工作安排合适的 AI 同事。VBot 把会话、待审批的操作和交付物留在同一个工作台里。",
+    label: "桌面工作台", name: "VBot", repo: "vbot-app", action: "查看审批演示", href: "/demo/",
+    intro: "每天的构建检查可以定时跑。临时有一段代码要审，直接把 PR 链接发给 VBot 里的代码评审员就行。",
     steps: [
-      ["挑选岗位", "让巡检值班员在工作日上午检查构建，把代码变更交给评审员。你可以在 VBot Hub 中查看每个岗位的指令、工具和审批规则。"],
-      ["跟进工作", "在桌面工作台查看同事发来的结果。遇到需要亲自操作的网页时，你可以打开配置好的云电脑，接手浏览器。"],
-      ["审批或退回", "在收件箱里查看待执行的操作。批准后，任务沿原会话继续。发现范围不对，可以驳回并补充要求。"],
+      ["定时巡检", "巡检值班员默认在工作日早上九点查看构建和测试结果，发现新问题时才发消息。"],
+      ["评审代码", "代码评审员读完 GitHub 或 Gitea 上的改动，会列出出问题的文件和行号。评审意见先发到你的收件箱，等你批准后再贴到 PR 里。"],
+      ["接手浏览器", "查报表时碰到扫码登录，点一下「接管」，就能在云电脑上接着操作。之前打开的网页还在，不用从首页重新找。"],
     ],
-    setup: "自行运行需要桌面客户端和控制面服务。先在本机启动控制面，再让桌面端连接它。云电脑和外部服务需要单独配置。",
-    links: [["vbot-app", "桌面工作台"], ["vbot-controld", "控制面与身份管理"], ["agent-core", "Rust 执行器与协议"], ["vbot-deploy", "部署配置"]],
+    setup: "桌面端需要连接 VBot 的后台服务（controld）。可以在本机启动，也可以连接团队已有的服务。云电脑和代码仓库要另外配置。",
+    links: [["vbot-app", "桌面工作台"], ["vbot-controld", "后台服务与身份管理"], ["agent-core", "Rust 执行器与协议"], ["vbot-deploy", "部署配置"]],
     note: "cloud-desktop",
   },
   cloud: {
-    label: "云端编程", name: "VCoder Cloud", repo: "vcoder-cloud", action: "查看提审演示", href: "/demo/#how",
-    intro: "把代码任务送到已经配置好的 Coder 工作区。从修改、测试到拉取请求，你能检查每一步，也能打开 Web IDE 接手。",
+    label: "云端编程", name: "VCoder Cloud", repo: "vcoder-cloud", action: "查看审批演示", href: "/demo/#how",
+    intro: "新功能写到一半，临时要修个 bug。VCoder Cloud 可以在同一个 Coder 工作区里另开一份 Git 工作树，你不用急着提交手头的代码。",
     steps: [
-      ["唤醒自己的环境", "指定 Coder 工作区和目标仓库。任务使用工作区里的工具链，在单独的 Git 工作树里处理文件，保留主目录正在做的改动。"],
-      ["检查改动", "比如修复登录会话的并发问题。VCoder 修改文件并运行测试，提审时返回文件差异。你可以直接阅读补丁，或进入工作区检查。"],
-      ["决定何时推送", "通过审批后，控制面推送任务分支并创建拉取请求。如果工作区已经休眠，系统会尝试唤醒它并恢复会话。"],
+      ["选定仓库", "选好工作区和仓库，写清楚怎样复现问题。VCoder 会用工作区里现成的工具编译代码、运行测试。"],
+      ["看补丁", "创建 PR 的请求里附有补丁。想多看几行上下文，可以打开 Web IDE，直接读源码。"],
+      ["发起评审", "你批准后，VCoder Cloud 才会推送分支、创建或更新 PR。如果工作区已经休眠，它会先尝试唤醒工作区。"],
     ],
-    setup: "适合已有 Coder 工作区的团队。需要部署编程控制面，在工作区配置 vcoder CLI 和 vcoder-agentd，再授权访问目标仓库。",
-    links: [["vcoder-cloud", "编程服务与工作区代理"], ["vbot-deploy/tree/main/coder", "Coder 配置"], ["vbot-hub", "工程师岗位与技能"]],
+    setup: "先准备好 Coder 工作区，部署后台服务 vcoder-cloudd。然后在工作区安装 vcoder 命令行工具和 vcoder-agentd，配置仓库访问权限。",
+    links: [["vcoder-cloud", "VCoder Cloud 源码"], ["vbot-deploy/tree/main/coder", "Coder 配置"], ["vbot-hub", "工程师岗位与技能"]],
     note: "resume-after-approval",
   },
 };
@@ -91,13 +91,13 @@ export function Product({ product }: { product: keyof typeof products }) {
       </div>
       <div className="setup">
         <div className="prose">
-          <h2>自己运行</h2>
+          <h2>运行条件</h2>
           <p>{p.setup}</p>
           <a href={product === "vbot" ? "/start/" : repo + "#readme"} className="text-link">{product === "vbot" ? "阅读部署指南" : "阅读技术说明"} <Arrow /></a>
         </div>
         <nav aria-label="代码与文档">
           {p.links.map(([address, label]) => <a key={address} href={ORG + "/" + address}>{label} <Arrow direction="upRight"/></a>)}
-          <a href={repo + "/issues"}>报告问题 <Arrow direction="upRight" /></a>
+          <a href={repo + "/issues"}>提交问题 <Arrow direction="upRight" /></a>
           <a href={"/notes/" + p.note + "/"}>阅读相关手记 <Arrow /></a>
         </nav>
       </div>

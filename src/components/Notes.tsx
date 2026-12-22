@@ -26,13 +26,13 @@ export function Note({ note }: { note: typeof notes[number] }) {
     <article className="wrap editorial">
       <a className="back" href="/#notes"><Arrow direction="left" /> 工程手记</a>
       <h1>{note.title}</h1>
-      <p className="byline">{note.project} <span aria-hidden="true">/</span> <time dateTime={note.date}>{note.date}</time> 合入</p>
+      <p className="byline">{note.project} <span aria-hidden="true">/</span> 代码合入于 <time dateTime={note.date}>{note.date}</time></p>
       <div className="prose">
         {note.sections.map(section => <section key={section.heading}>
           <h2>{section.heading}</h2>
           {section.paragraphs.map(text => <p key={text}>{text}</p>)}
         </section>)}
-        <h2>相关代码与记录</h2>
+        <h2>代码与讨论</h2>
         <ul>{note.links.map(link => <li key={link.url}><a href={link.url}>{link.label} <Arrow direction="upRight" /></a></li>)}</ul>
       </div>
       <a href={"/notes/" + next.slug + "/"} className="read-next">下一篇 · {next.title}<Arrow /></a>
