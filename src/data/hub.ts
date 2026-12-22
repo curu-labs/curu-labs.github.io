@@ -37,11 +37,12 @@ export function judge(bot: BotRules, command: string): Verdict {
   return rule ? { kind: "hold", rule } : { kind: "run" };
 }
 
-export function botSummary(entry: CatalogBotEntry, spec: BotSpecPackage | undefined): string {
+export function botSummary(entry: CatalogBotEntry, spec: BotSpecPackage | undefined, en = false): string {
   const routine = spec?.routines?.find((r) => r.cron_expr === "0 9 * * 1-5");
-  if (routine) return "工作日 09:00 巡检";
-  if (spec?.require_rules?.length) return `${spec.require_rules.length} 条审批规则`;
-  return `${entry.skill_count} 项技能`;
+  if (routine) return en ? "Weekdays at 09:00" : "工作日 09:00 巡检";
+  const rules = spec?.require_rules?.length;
+  if (rules) return en ? `${rules} approval ${rules === 1 ? "rule" : "rules"}` : `${rules} 条审批规则`;
+  return en ? `${entry.skill_count} ${entry.skill_count === 1 ? "skill" : "skills"}` : `${entry.skill_count} 项技能`;
 }
 
 export function downloadText(filename: string, content: string, mime: string) {

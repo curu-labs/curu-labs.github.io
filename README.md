@@ -18,7 +18,9 @@
 
 ## 更新内容
 
-在 [src/data/notes.ts](src/data/notes.ts) 顶部添加工程手记，保持已有 `slug` 不变。日期为相关改动的合入日。首页、独立文章和 [RSS](https://curu-labs.ai/feed.xml) 从同一份内容生成。项目描述和代码链接在 [Projects.tsx](src/components/Projects.tsx)。
+中文使用原有路径，英文版位于 `/en/`。页头可切换同一页面的语言，保留查询参数和片段。访客手动选择的语言会保存在当前浏览器中，供下次直接打开首页时使用。正文链接通过 `useLanguage()` 的 `href("/about/")` 等方法生成，媒体路径和外部地址保持不变。
+
+在 [src/data/notes.ts](src/data/notes.ts) 中维护中英文工程手记，两种语言共用 `slug`、合入日期和源码链接。首页、独立文章和两份 RSS（`/feed.xml` 和 `/en/feed.xml`）从同一份内容生成。项目描述和代码链接在 [Projects.tsx](src/components/Projects.tsx)。
 
 页面清单由 [App.tsx](src/App.tsx) 维护。构建时 [prerender.tsx](src/prerender.tsx) 输出静态 HTML、404 页、站点地图和 RSS。只有标记了 `interactive` 的页面会在浏览器加载 React。改动路径时请兼容已有链接，包括旧版首页的片段标识符。
 
