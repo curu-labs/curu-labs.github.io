@@ -7,16 +7,16 @@ export function Projects() {
     {
       name: "VBot", kind: t("桌面工作台", "Desktop workbench"), url: "/vbot/",
       description: t(
-        "在桌面上跟进日常巡检和代码评审。需要你确认的操作都在收件箱里。",
-        "Track routine checks and code reviews from your desktop. Anything that needs your approval goes to your inbox.",
+        "有些工作每天都要做，有些事情临时才想起来。你可以把它们交给 VBot，然后继续忙自己的事。",
+        "Whether it’s a daily task or something you just remembered, you can hand it off to VBot and get back to what you were doing.",
       ),
       icon: <><rect x="5" y="11" width="34" height="24" rx="4"/><path d="M16 41h12m-6-6v6M9 30h26M22 11V6"/><path className="spot" d="M17 19v4m10-4v4"/><circle cx="22" cy="5" r="2"/></>,
     },
     {
       name: "VCoder Cloud", kind: t("云端编程", "Cloud development"), url: "/vcoder-cloud/",
       description: t(
-        "在单独的 Git 工作树里修 bug、跑测试，不影响你手头的改动。",
-        "Fix bugs and run tests in a separate Git worktree while keeping your own changes intact.",
+        "你和 VCoder Cloud 可以同时在一个项目上工作。各自修改代码，互不打扰，最后再一起看改动。",
+        "You and VCoder Cloud can work on the same project at the same time. Make changes separately, then review them together.",
       ),
       icon: <><path d="M12 33a8 8 0 1 1-1.8-15.8A12 12 0 0 1 33.6 16 9 9 0 0 1 33 33"/><path className="spot" d="m16 23-5 5 5 5m12-10 5 5-5 5m-4-12-4 15"/></>,
     },
