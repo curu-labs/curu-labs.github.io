@@ -26,7 +26,7 @@ for (const page of pages) {
     `<meta property="og:image" content="${origin}/media/curu-labs.png" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',
-    '<meta property="og:image:alt" content="Curu Labs · 测试通过了。要提 PR 吗？" />',
+    '<meta property="og:image:alt" content="Curu Labs · 人和 AI，也能有默契吗？" />',
     '<meta name="twitter:card" content="summary_large_image" />',
   ].join("\n    ");
   const body = renderToString(<App page={page} />);
