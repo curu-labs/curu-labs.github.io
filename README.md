@@ -14,7 +14,7 @@
 
 ## 首页视觉
 
-首页用 [wordField.ts](src/wordField.ts) 将工程词汇排成四芒星。文字根据视口大小排版，指针移过时局部高亮。启用减少动态效果时关闭高亮。图案不承载导航或正文。链接预览使用 [1200 × 630 静态图](public/media/curu-labs.png)。
+首页用 [star.ts](src/star.ts) 计算四芒星的三维投影，再由 [wordField.ts](src/wordField.ts) 根据投影调整文字明暗。四芒星等比缩放，背景文字铺满屏幕。移动鼠标时，星形轻微转动，指针附近的文字变亮。启用“减少动态效果”后，图案保持静止。链接预览使用 [1200 × 630 静态图](public/media/curu-labs.png)。
 
 ## 更新内容
 
