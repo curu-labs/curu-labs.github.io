@@ -44,3 +44,21 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  verify:
+    name: Check public portal and redirects
+    needs: deploy
+    permissions: {}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify HTTPS, canonical URL and www redirect
+        run: |
+          for url in https://curu-labs.ai/ http://curu-labs.ai/ https://www.curu-labs.ai/; do
+            result=$(curl --silent --show-error --fail --location --max-redirs 3 \
+              --proto-redir '=https' --max-time 12 --retry 2 --retry-all-errors \
+              --output index.html --write-out '%{http_code} %{url_effective}' "$url")
+            echo "$url -> $result"
+            test "$result" = '200 https://curu-labs.ai/'
+            grep -Fq '<link rel="canonical" href="https://curu-labs.ai/"' index.html
+          done
