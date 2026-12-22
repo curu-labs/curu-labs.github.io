@@ -1,10 +1,11 @@
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from "react";
+import type { HubCatalog } from "../data/hub";
 
 interface Project {
   id: string;
   name: string;
   kind: string;
-  value: string;
+  value: string | ((catalog: HubCatalog) => string);
   href: string;
   fragment: ReactNode;
 }
@@ -37,18 +38,17 @@ const OPEN: Project[] = [
   {
     id: "vbot-controld",
     name: "vbot-controld",
-    kind: "7×24 轻办公 AI 同事纯 Go 控制面",
-    value: "纯 Go、云电脑、飞书",
+    kind: "管理 AI 同事、任务和审批的控制面",
+    value: "Go、非商业许可",
     href: "https://github.com/curu-labs/vbot-controld",
     fragment: (
       <>
-        <Bar left="bot-controld" right="无状态多 Pod" />
+        <Bar left="controld" right="Go" />
         <pre>
-          <span className="c"># 100% 纯 Go 控制面，零前端静态耦合</span>{"\n"}
-          <span className="k">Loop</span>     轻办公同事 + 检查点零协程挂起{"\n"}
-          <span className="k">Machine</span>  每用户 5Gi 持久云电脑，30m 休眠{"\n"}
-          <span className="k">Vault</span>    AES-256-GCM，准备期零解密读取{"\n"}
-          <span className="k">Catalog</span>  启动同步 vbot-hub/mcp/*.json
+          <span className="k">Agent</span>    处理收件箱和定时任务{"\n"}
+          <span className="k">Policy</span>   需要审批时暂停，等待确认{"\n"}
+          <span className="k">Vault</span>    加密保存第三方凭据{"\n"}
+          <span className="k">Hub</span>      同步岗位、技能和 MCP 目录
         </pre>
       </>
     ),
@@ -65,7 +65,7 @@ const OPEN: Project[] = [
         <pre>
           <span className="c"># 按需唤醒常驻 Coder 工作区，不碰主目录</span>{"\n"}
           <span className="k">Worktree</span> ~/.vcoder/worktrees/auth-vct_92{"\n"}
-          <span className="k">Runner</span>   vcoder-runner (locked){"\n"}
+          <span className="k">Agent</span>    vcoder-agentd · vcoder CLI{"\n"}
           <span className="k">Verify</span>   go test -race ./...  ok{"\n"}
           <span className="k">Web IDE</span>  /@alice/dev-main/apps/code-server
         </pre>
@@ -75,18 +75,17 @@ const OPEN: Project[] = [
   {
     id: "agent-core",
     name: "agent-core",
-    kind: "两套控制面共用的 Agent 内核与执行器",
-    value: "Go、Rust、agent-rpc",
+    kind: "桌面和云电脑共用的 VBot 执行器",
+    value: "Rust、agent-rpc",
     href: "https://github.com/curu-labs/agent-core",
     fragment: (
       <>
-        <Bar left="agent-core" right="v0.1.0" />
+        <Bar left="agent-core" right="Rust" />
         <pre>
-          <span className="c"># 一个 Tag，Go 模块、Rust crate、Runner 同版发布</span>{"\n"}
-          <span className="k">loop</span>     Agent Loop，office / swe 两种场景{"\n"}
-          <span className="k">policy</span>   高危命令审批与污点态拦截{"\n"}
-          <span className="k">crates</span>   vcoder-runner 同构执行器{"\n"}
-          <span className="k">specs</span>    agent-rpc 契约与黄金样本
+          <span className="k">vbot-runner</span>    接收控制面任务{"\n"}
+          <span className="k">vbot-fs</span>        限制文件访问范围{"\n"}
+          <span className="k">vbot-sandbox</span>   管理命令和后台进程{"\n"}
+          <span className="k">vbot-protocol</span>  定义工具与通信协议
         </pre>
       </>
     ),
@@ -95,7 +94,7 @@ const OPEN: Project[] = [
     id: "hub",
     name: "VBot Hub",
     kind: "岗位模板、技能与 MCP 集市",
-    value: "8 岗位，9 技能，9 连接",
+    value: ({ bots, skills, mcp }) => `${bots.length} 岗位，${skills.length} 技能，${mcp?.length ?? 0} 连接`,
     href: "https://github.com/curu-labs/vbot-hub",
     fragment: (
       <>
@@ -107,8 +106,7 @@ const OPEN: Project[] = [
           {"\n  "}<span className="k">"require_rules"</span>: [
           {"\n    "}<span className="s">{'"git\\\\s+push"'}</span>,
           {"\n    "}<span className="s">{'"git\\\\s+reset\\\\s+--hard"'}</span>
-          {"\n  ],\n  "}<span className="k">"mcp_catalog"</span>: [<span className="s">"coder"</span>, <span className="s">"github"</span>, <span className="s">"plane"</span>, …]
-          {"\n}"}
+          {"\n  ]\n}"}
         </pre>
       </>
     ),
@@ -116,21 +114,17 @@ const OPEN: Project[] = [
   {
     id: "deploy",
     name: "vbot-deploy",
-    kind: "双层云工作区镜像与部署栈",
-    value: "Compose、K8s、Coder",
+    kind: "单机部署与 Kubernetes 集群编排",
+    value: "Compose、Kubernetes",
     href: "https://github.com/curu-labs/vbot-deploy",
     fragment: (
       <>
-        <Bar left="vbot-deploy/compose" right="zsh" />
+        <Bar left="vbot-deploy" right="部署目录" />
         <pre>
-          <span className="c">$</span> cp .env.example .env{"\n"}
-          <span className="c"># 配置密钥、OIDC 与企业 K8s Coder 地址</span>{"\n"}
-          <span className="c">$</span> mkdir -p /var/lib/vbot/machines{"\n"}
-          <span className="c">$</span> docker compose up -d{"\n"}
-          <span className="k">Started</span>  postgres · redis{"\n"}
-          <span className="k">Started</span>  provisionerd{"\n"}
-          <span className="k">Started</span>  vcoder-cloudd{"\n"}
-          <span className="k">Started</span>  bot-controld
+          <span className="k">compose/</span>    单机配置与环境变量模板{"\n"}
+          <span className="k">k8s/</span>        集群清单与网络策略{"\n"}
+          <span className="k">coder/</span>      Coder 工作区启动脚本{"\n"}
+          <span className="k">charts/</span>     控制面 Helm Chart
         </pre>
       </>
     ),
@@ -185,10 +179,10 @@ const MIGRATING: Project[] = [
     href: "https://github.com/curu-labs",
     fragment: (
       <>
-        <Bar left="安装 VCoder CLI" right="即将上线" />
+        <Bar left="VCoder CLI" right="筹备中" />
         <pre>
-          {"curl --proto '=https' --tlsv1.2 -fsSL \\\n  https://github.com/curu-labs/releases/releases/download/cli-installer/install.sh | bash\n\n"}
-          <span className="c"># 在任意工程根目录</span>{"\nvcoder"}
+          计划提供各平台的签名安装包和安装脚本。{"\n\n"}
+          <span className="k">发布进度</span>  见 Curu Labs 组织主页
         </pre>
       </>
     ),
@@ -215,7 +209,7 @@ const MIGRATING: Project[] = [
 const ALL = [...OPEN, ...MIGRATING];
 const INLINE_ON_PHONE = new Set(OPEN.map((p) => p.id));
 
-export function Projects() {
+export function Projects({ catalog }: { catalog: HubCatalog }) {
   const [current, setCurrent] = useState("vbot-app");
   const [y, setY] = useState(0);
   const colRef = useRef<HTMLDivElement>(null);
@@ -233,13 +227,12 @@ export function Projects() {
   }, [current]);
 
   const ledger = (label: string, items: Project[]) => (
-    <div className="ledger" role="list">
+    <nav className="ledger" aria-label={label}>
       <p className="ledger__group" data-reveal>{label}</p>
       {items.map((p, i) => (
         <a
           key={p.id}
           ref={(el) => { rowRefs.current[p.id] = el; }}
-          role="listitem"
           className={`row${p.id === current ? " is-current" : ""}`}
           href={p.href}
           data-reveal
@@ -254,18 +247,18 @@ export function Projects() {
           )}
           <span className="row__name">{p.name}</span>
           <span className="row__kind">{p.kind}</span>
-          <span className="row__val">{p.value}</span>
+          <span className="row__val">{typeof p.value === "function" ? p.value(catalog) : p.value}</span>
         </a>
       ))}
-    </div>
+    </nav>
   );
 
   return (
     <section className="work wrap grid" id="work" aria-labelledby="work-title">
       <div className="work__col" ref={colRef}>
         <h2 id="work-title" data-reveal>实验室的项目</h2>
-        {ledger("已开源", OPEN)}
-        {ledger("正在迁入", MIGRATING)}
+        {ledger("公开仓库", OPEN)}
+        {ledger("计划迁入 · 查看组织主页", MIGRATING)}
       </div>
       <div className="work__frame" aria-hidden="true">
         <div className="preview" ref={frameRef} style={{ "--y": `${y}px` } as CSSProperties}>

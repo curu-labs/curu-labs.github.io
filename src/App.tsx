@@ -20,7 +20,7 @@ export default function App() {
       <Hero />
       <main>
         <Intro />
-        <Projects />
+        <Projects catalog={hub.catalog} />
         <WhoStops bots={rules} />
         <Hub hub={hub} />
         <HowItShips />

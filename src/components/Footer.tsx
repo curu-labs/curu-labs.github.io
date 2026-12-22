@@ -60,7 +60,7 @@ export function Footer() {
           <a className="link" href="https://github.com/curu-labs/vbot-hub">vbot-hub</a>
           <a className="link" href="https://github.com/curu-labs/vbot-deploy">vbot-deploy</a>
         </nav>
-        <span>2026，MIT 许可</span>
+        <span>本站代码采用 <a href="https://github.com/curu-labs/curu-labs.github.io/blob/main/LICENSE">MIT 许可</a></span>
       </div>
     </footer>
   );

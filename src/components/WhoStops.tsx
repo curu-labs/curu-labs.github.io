@@ -2,15 +2,15 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react"
 import { type BotRules, judge, type Verdict } from "../data/hub";
 
 const PRESETS = [
-  "git push origin swe/fix-login-race",
+  "git push --dry-run origin swe/fix-login-race",
   "go test ./...",
-  "rm -rf node_modules",
-  'git commit -m "fix: race"',
-  "git reset --hard HEAD~1",
-  "git tag v0.2.0",
+  "git status --short",
+  "git commit --dry-run",
+  "git diff --stat",
+  "git tag --list",
 ];
 
-const LABEL: Record<Verdict["kind"], string> = { hold: "停下等你", run: "直接执行", deny: "没有 Bash 权限" };
+const LABEL: Record<Verdict["kind"], string> = { hold: "需要审批", run: "未命中规则", deny: "没有 Bash 权限" };
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -36,7 +36,7 @@ export function WhoStops({ bots }: { bots: BotRules[] }) {
   const hold = rows.filter((r) => r.v?.kind === "hold").length;
   const run = rows.filter((r) => r.v?.kind === "run").length;
   const trimmed = command.trim();
-  const summary = !trimmed ? "输入一条命令" : hold ? `${hold} 位会停下等你，${run} 位直接执行` : `没有人会停下，${run} 位直接执行`;
+  const summary = !trimmed ? "输入一条命令" : `${hold} 位需要审批，${run} 位未命中规则，${rows.length - hold - run} 位无权限`;
 
   return (
     <section className="try" aria-labelledby="try-title">
@@ -44,9 +44,9 @@ export function WhoStops({ bots }: { bots: BotRules[] }) {
       <div className="try__in">
         <div className="try__inner">
           <p className="try__lead" data-reveal>
-            每个岗位在 BotSpec 里写明自己的审批规则 <code>require_rules</code> 和工具白名单。右边的判定，用的就是 vbot-hub 里这 {bots.length} 个岗位的原文。
+            选一条命令，看看 VBot Hub 里 {bots.length} 个岗位的审批规则和工具权限有何不同。浏览器只做规则匹配，不会执行命令。
           </p>
-          <label htmlFor="cmd" data-reveal style={d(80)}>让同事执行</label>
+          <label htmlFor="cmd" data-reveal style={d(80)}>模拟审批</label>
           <input
             id="cmd"
             className="try__field"
@@ -79,8 +79,8 @@ export function WhoStops({ bots }: { bots: BotRules[] }) {
                 <span className="who">{bot.name}</span>
                 <span className={`tag ${v?.kind ?? "run"}`}>{v ? LABEL[v.kind] : "等你输入"}</span>
                 {v?.kind === "hold" && <span className="why">命中 <code>{v.rule}</code></span>}
-                {v?.kind === "run" && <span className="why">没有命中它的任何审批规则</span>}
-                {v?.kind === "deny" && <span className="why">工具白名单里没有 Bash，这条命令根本不会交给它</span>}
+                {v?.kind === "run" && <span className="why">这条命令与岗位的审批规则均不匹配</span>}
+                {v?.kind === "deny" && <span className="why">岗位的工具白名单中没有 Bash</span>}
               </li>
             ))}
           </ol>

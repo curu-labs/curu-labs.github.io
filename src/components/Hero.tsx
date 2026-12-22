@@ -6,7 +6,7 @@ const ROSTER = [
   { name: "首席助理", status: "在线", dot: "on" },
   { name: "SWE 工程师", status: "等你批准", dot: "wait", current: true },
   { name: "代码评审员", status: "已复审 #42", dot: "" },
-  { name: "巡检值班员", status: "09:00 巡检无异常", dot: "" },
+  { name: "巡检值班员", status: "09:00 巡检正常", dot: "" },
   { name: "Plane 项目助理", status: "空闲", dot: "" },
 ];
 
@@ -58,19 +58,29 @@ export function Hero() {
 
       <div className="hero__text wrap grid">
         <h1>
-          <span className="line"><span data-line style={{ "--i": 0 } as CSSProperties}>会先问你的</span></span>
-          <span className="line"><span data-line style={{ "--i": 1 } as CSSProperties}>AI 工程同事</span></span>
+          <span className="line"><span data-line style={{ "--i": 0 } as CSSProperties}>开源 AI</span></span>
+          <span className="line"><span data-line style={{ "--i": 1 } as CSSProperties}>工程实验室</span></span>
         </h1>
         <p className="hero__lead" data-load style={{ "--d": "420ms" } as CSSProperties}>
-          Curu Labs 是一个开源实验室。VBot 在专属轻办公云电脑里处理日常协同，VCoder Cloud 唤醒你的常驻 K8s Coder 工作区在独立 Worktree 写代码，任何 git push 都要你点头。
+          VBot 汇总项目进展，定时检查构建状态。<span>VCoder Cloud</span> 在独立工作区编写和测试代码。你可以审阅改动，再决定是否推送。
         </p>
         <p className="hero__act" data-load style={{ "--d": "500ms" } as CSSProperties}>
           <a className="button" href="#start">部署 VBot</a>
+          <a className="link" href="#work">浏览项目 <span aria-hidden="true">↓</span></a>
         </p>
       </div>
 
       <div className="stage">
-        <div className="vb" data-ui role="group" aria-label="VBot 工作台：一条待审批的推送请求">
+        <svg className="punches" aria-hidden="true" viewBox="0 0 216 360" fill="currentColor">
+          {Array.from("CURU LABS", (letter, column) =>
+            Array.from({ length: 8 }, (_, bit) =>
+              letter.charCodeAt(0) & (1 << bit)
+                ? <rect key={bit} x={column * 24} y={bit * 46} width="8" height="24" />
+                : null
+            )
+          )}
+        </svg>
+        <div className="vb" data-ui role="group" aria-label="VBot 工作台演示：一条待审批的推送请求">
           <aside className="vb__rail">
             <h3>同事</h3>
             <ul>
@@ -83,7 +93,7 @@ export function Hero() {
             </ul>
           </aside>
           <div className="vb__thread">
-            <div className="vb__head"><strong>SWE 工程师</strong><span>auth-service</span></div>
+            <div className="vb__head"><strong>SWE 工程师</strong><span>auth-service · 演示</span></div>
             <p className="vb__msg">修好了登录会话的并发写入：给 session.Store 加了按用户的写锁，补了 3 个竞态单测，全部通过。</p>
             <div className="vb__card" data-state={state}>
               <div className="vb__top">

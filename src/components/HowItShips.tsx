@@ -2,16 +2,16 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 const STEPS = [
   {
-    title: "唤醒你的常驻 Coder 工作区，在隔离工作树动手。",
-    body: "VCoder Cloud 从不乱建新环境，而是唤醒你已配好全套工具链的 K8s Coder 工作区，并在锁定的 ~/.vcoder/worktrees 下执行，绝不碰你的主开发目录。",
+    title: "在独立工作树里修复问题",
+    body: "VCoder Cloud 唤醒你配置好的 Coder 工作区。这个例子里，工程师为登录服务创建工作树，修改会话锁，再运行并发测试。",
   },
   {
-    title: "然后停在推送前，等你看 Diff 或一键进 Web IDE。",
-    body: "控制面把这一轮存成检查点，释放协程，零资源占用地等。你在桌面、网页、飞书审阅，或点开 Coder Web IDE 直接接手都可以。",
+    title: "推送前，先审阅改动",
+    body: "推送命令命中了岗位的审批规则。VBot 保存当前进度，把改动送到你的审批收件箱。你可以检查差异，也可以打开 Web IDE 接手。",
   },
   {
-    title: "批准之后，才推分支、开 PR。",
-    body: "Runner 拦下一切直接的 git push，只放行你批过的 swe/* 分支。带过外部输入的轮次会被标记，后续写操作一律升级为人工确认。",
+    title: "批准推送，创建拉取请求",
+    body: "你批准后，工程师从检查点继续，推送修复分支并创建 PR。代码评审员随后检查这次修改。",
   },
 ];
 
@@ -41,7 +41,7 @@ export function HowItShips() {
   return (
     <section className="how wrap grid" id="how" aria-labelledby="how-title">
       <div className="how__col">
-        <h2 id="how-title" data-reveal>一个改动怎么上线</h2>
+        <h2 id="how-title" data-reveal>从修复到提审</h2>
         {STEPS.map((s, i) => (
           <div
             key={s.title}

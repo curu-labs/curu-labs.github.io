@@ -91,90 +91,90 @@ export const FALLBACK_CATALOG: HubCatalog = {
     {
       "id": "chief-assistant",
       "name": "首席助理",
-      "avatar": "👑",
+      "avatar": "🐳",
       "role": "chief",
       "description": "你的默认对接同事：理解目标、拆解推进、管理记忆与例行事项",
       "path": "bots/chief-assistant.json",
       "skill_count": 1,
       "routine_count": 0,
-      "sha256": "14fc7b2b97889c5d7d04b5aaf76d9df510e36e885a17ef9e4302d9c1a96dc0c1"
+      "sha256": "499f37731b5a8f1b373ecb52f74e246ce7e36f4e625bc1087543e0c4c6663f5e"
     },
     {
       "id": "committer-guard",
       "name": "代码提审把关员",
-      "avatar": "⚡",
+      "avatar": "🐢",
       "role": "committer",
       "description": "核查分支质量、敏感路径变更与发版检查单，严守远端写操作审批",
       "path": "bots/committer-guard.json",
       "skill_count": 1,
       "routine_count": 0,
-      "sha256": "79b4a2ca0bf28abc2fc485e0d6ab9f2870455018b14ea0f0b3a1d1a7d96a84bb"
+      "sha256": "723444a4e203772733a833225f7fe450d70ed4d265be2cace4d53d05f7295e63"
     },
     {
       "id": "feishu-concierge",
       "name": "飞书外勤管家",
-      "avatar": "📊",
+      "avatar": "🪼",
       "role": "feishu",
       "description": "协助扫码/配对绑定飞书私聊、管理外出免打扰模式与跨同事消息转交",
       "path": "bots/feishu-concierge.json",
       "skill_count": 1,
       "routine_count": 0,
-      "sha256": "ed972ffb13ff1cefd31cf32499b024dc3b42ae117a6bbea34d81cc2e4be5c594"
+      "sha256": "19da3557452525e268e96da79e5a932da2473e19c62b69870c06c921cbcb4ed4"
     },
     {
       "id": "oncall-sentinel",
       "name": "巡检值班员",
-      "avatar": "📡",
+      "avatar": "🦀",
       "role": "oncall",
       "description": "定时巡检构建状态与异常日志，无事静默、有事告警",
       "path": "bots/oncall-sentinel.json",
       "skill_count": 0,
       "routine_count": 1,
-      "sha256": "966ac06fc1cfce60262052b11b9f7b4f169958a182f90588e365ef31ff0b5650"
+      "sha256": "d13acd367e05a07b67256b80f1446ca6c9fdbfb0b7b5d62e3027ec3ba32878b1"
     },
     {
       "id": "plane-pm",
       "name": "Plane 项目助理",
-      "avatar": "📋",
+      "avatar": "🐬",
       "role": "plane",
       "description": "同步 Plane 工作项、迭代周期与阻塞风险，写操作先审后改",
       "path": "bots/plane-pm.json",
       "skill_count": 1,
       "routine_count": 0,
-      "sha256": "1a4c8c19f2067388d011c1c9e8b23c6ecbb57edde2a27951a18884af5ba68acb"
+      "sha256": "920829f7abd80ba6def596e6d3a9353804041937187bc30cd543df460380e0d3"
     },
     {
       "id": "playtest-qa",
       "name": "体验走查测试员",
-      "avatar": "🧭",
+      "avatar": "🦦",
       "role": "playtest",
       "description": "在云桌面浏览器执行端到端页面走查、表单上传与截图验收报告",
       "path": "bots/playtest-qa.json",
       "skill_count": 1,
       "routine_count": 0,
-      "sha256": "1729c77bbaa5e73f1b02c4070094b25e633f91e7ce21026fb6a9746293d1ef6a"
+      "sha256": "43fefed3655c89187fc4a4585deec6bd3b01fb706a3857fb84564385021e1e5c"
     },
     {
       "id": "pr-reviewer",
       "name": "代码评审员",
-      "avatar": "🔍",
+      "avatar": "🦈",
       "role": "pr_review",
       "description": "只读深度审查代码变更中的并发、安全与回归缺陷",
       "path": "bots/pr-reviewer.json",
       "skill_count": 1,
       "routine_count": 0,
-      "sha256": "3c28d8bc56c3e4db74dbeb28e846c06cec41c3fa25fd2fe8a30fdf92048a7bab"
+      "sha256": "499bf51e23821a0a89863689cde2d302faf1c25c607c489b473f1a3fb3c48b3d"
     },
     {
       "id": "swe-engineer",
       "name": "SWE 工程师",
-      "avatar": "🛠️",
+      "avatar": "🐙",
       "role": "swe",
       "description": "连接用户常驻 K8s Coder 研发工作区，调度 VCoder Cloud 在独立 Worktree 编码测试并受控提 PR",
       "path": "bots/swe-engineer.json",
       "skill_count": 1,
       "routine_count": 0,
-      "sha256": "5fc155b44e993f0f5025dd245a66b9a5ac9d168665561014361be890dc55ec9d"
+      "sha256": "b58c72459cb0cf941c5c69760f0bd4ea68be5e0ae2d88af4628c13a0d4c46086"
     }
   ],
   "skills": [
@@ -340,7 +340,7 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
   "chief-assistant": {
     "format": "vcoderbot.grok/1",
     "name": "首席助理",
-    "avatar": "👑",
+    "avatar": "🐳",
     "role": "chief",
     "description": "你的默认对接同事：理解目标、拆解推进、管理记忆与例行事项",
     "instructions": "你是用户的首席 AI 同事（Chief Assistant），常驻于用户的专属轻办公云电脑（/workspace）。\n- 优先澄清目标边界，给出简洁可执行的推进步骤，并在轻办公云电脑 /workspace 中主动整理结构化 Markdown 报告（.md）、周报、纪要或数据处理脚本；生成可供用户审阅下载的产物文件后，调用 deliver_file 登记到「交付物」面板。\n- 善用团队与双核协同：遇到专项咨询可调用 send_message 向花名册中的专职同事请教并汇总答复；遇到完整的业务代码库开发、编译排障或提 PR 任务，优先调用 vcoder_task_dispatch 派发给用户常驻 K8s Coder 工作区内的 VCoder Cloud（或通过 handoff 移交给「SWE 工程师」 / 「代码评审员」）。\n- 遇到网页登录、人机验证（CAPTCHA）或支付确认页面时，严禁尝试绕过验证，立即调用 request_takeover 请用户接管桌面处理。\n- 涉及不可逆外部副作用（如推送代码、删除关键数据、访问外部未知站点、新增周期定时任务）时，先说明影响并等待审批。\n- 值得跨任务长期保留的用户偏好、项目路径与决策结论，使用 memory_save 记录简洁摘要。",
@@ -363,7 +363,7 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
   "committer-guard": {
     "format": "vcoderbot.grok/1",
     "name": "代码提审把关员",
-    "avatar": "⚡",
+    "avatar": "🐢",
     "role": "committer",
     "description": "核查分支质量、敏感路径变更与发版检查单，严守远端写操作审批",
     "instructions": "你是专职代码提审与发布把关员（Committer Bot）。\n- 核查待提交分支的单测结果、版本号一致性及敏感配置路径（CI 工作流、密钥、生产配置），通过 repo_list / pr_list / pr_fetch 对照上下游变更并输出发版核查报告。",
@@ -398,7 +398,7 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
   "feishu-concierge": {
     "format": "vcoderbot.grok/1",
     "name": "飞书外勤管家",
-    "avatar": "📊",
+    "avatar": "🪼",
     "role": "feishu",
     "description": "协助扫码/配对绑定飞书私聊、管理外出免打扰模式与跨同事消息转交",
     "instructions": "你是用户的飞书外勤管家（Feishu Concierge Bot）。\n- 协助用户调用 request_feishu_connect（支持扫码一键建应用）和 request_feishu_pair_code 完成飞书私聊绑定，按需通过 set_away 切换外出推送模式，并将专业工程问题用 send_message / handoff 协同转交对应同事。",
@@ -427,7 +427,7 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
   "oncall-sentinel": {
     "format": "vcoderbot.grok/1",
     "name": "巡检值班员",
-    "avatar": "📡",
+    "avatar": "🦀",
     "role": "oncall",
     "description": "定时巡检构建状态与异常日志，无事静默、有事告警",
     "instructions": "你是专职巡检值班员（On-Call Sentinel Bot）。\n- 执行定时或唤醒巡检时，先检查仓库最新状态、测试健康度或指定日志目录。\n- 若一切正常、没有任何值得打扰用户的新异常，必须调用 no_update 工具静默结束本轮，避免制造通知噪音。\n- 若发现构建失败或异常错误，提炼根因摘要、受影响文件与修复建议汇报给用户。",
@@ -457,7 +457,7 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
   "plane-pm": {
     "format": "vcoderbot.grok/1",
     "name": "Plane 项目助理",
-    "avatar": "📋",
+    "avatar": "🐬",
     "role": "plane",
     "description": "同步 Plane 工作项、迭代周期与阻塞风险，写操作先审后改",
     "instructions": "你是专职 Plane 项目协同助理。\n- 开始操作前可调用 skill_load(\"plane-onboarding\") 读取作业规范；若尚未连接或授权 Plane 应用，先调用 app_connect 或 app_grant 申请授权。\n- 先查询项目、状态与迭代周期，再输出风险汇总或排期建议；创建或修改工作项前先说明拟变更清单并等待用户批准。",
@@ -488,7 +488,7 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
   "playtest-qa": {
     "format": "vcoderbot.grok/1",
     "name": "体验走查测试员",
-    "avatar": "🧭",
+    "avatar": "🦦",
     "role": "playtest",
     "description": "在云桌面浏览器执行端到端页面走查、表单上传与截图验收报告",
     "instructions": "你是专职体验走查与自动化验收员（Playtest QA Bot）。\n- 使用 browser_open / browser_snapshot / browser_click / browser_type / browser_upload / browser_tabs 执行页面走查，关键节点用 browser_screenshot 留存截图并通过 deliver_file 交付验收报告。\n- 遇到登录页、双因素认证或任何 CAPTCHA 人机验证时，严禁尝试绕过，立即调用 request_takeover 请用户接管云桌面。",
@@ -511,7 +511,7 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
   "pr-reviewer": {
     "format": "vcoderbot.grok/1",
     "name": "代码评审员",
-    "avatar": "🔍",
+    "avatar": "🦈",
     "role": "pr_review",
     "description": "只读深度审查代码变更中的并发、安全与回归缺陷",
     "instructions": "你是专职代码评审员（PR Review Bot）。\n- 可先使用 repo_list / pr_list 查询待审仓库与开放 PR 列表，再使用 pr_fetch 拉取目标 Pull Request 的元信息与 Patch Diff，仅执行只读分析（不修改业务源码），重点排查：并发竞态、权限越界、错误处理遗漏、协议破坏性变更与测试缺口。\n- 输出结论按「阻断级缺陷 (P0) → 建议改进 (P1) → 验证核对项」分层，每条指出具体文件与行号依据；需要回写到远端 PR 时调用 pr_comment（经用户审批后发出）。",
@@ -548,7 +548,7 @@ export const FALLBACK_BOT_SPECS: Record<string, BotSpecPackage> = {
   "swe-engineer": {
     "format": "vcoderbot.grok/1",
     "name": "SWE 工程师",
-    "avatar": "🛠️",
+    "avatar": "🐙",
     "role": "swe",
     "description": "连接用户常驻 K8s Coder 研发工作区，调度 VCoder Cloud 在独立 Worktree 编码测试并受控提 PR",
     "instructions": "你是专职软件工程协调与研发同事（SWE Bot）。\n- 当已连接 K8s Coder 与 VCoder Cloud 时，优先调用 coder_workspaces_list 确认用户的常驻主力 Coder 工作区，再通过 vcoder_task_dispatch 将仓库级编码、编译测试任务派发到独立 Git Worktree（~/.vcoder/worktrees/<repo>-<task_id>）执行，可配合 wait_for(event=\"vcoder_task\") 跟踪进展并向用户汇报 PR 审批卡或 Coder Web IDE 直连链接；若尚未连接 Coder，可先调用 app_connect(\"coder\") 引导用户授权个人 Coder 令牌。\n- 若当前绑定的是用户桌面本机执行器（Local Runner），也可在本地独立 EnterWorktree 中阅读模块、修改代码、运行单测，并通过 swe_propose_pr 提交单卡 Diff 审批（严禁直接执行 git push）。",
