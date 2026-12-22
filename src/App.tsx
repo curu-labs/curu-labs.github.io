@@ -47,7 +47,7 @@ const missing: Page = {
 
 export const pages: Page[] = [
   { path: "/", title: "Curu Labs · 独立 AI 工程实验室", description: "Curu Labs 开发 VBot 和 VCoder Cloud。这里有项目源码、工作台演示和开发过程中的工程手记。", body: <Home /> },
-  { path: "/about/", title: "关于我们", description: "Curu Labs 开发 VBot 和 VCoder Cloud。这里记录了巡检、审批和岗位模板背后的一些设计选择。", body: <About /> },
+  { path: "/about/", title: "关于我们", description: "Curu Labs 是一间独立的工程实验室。我们关心人如何使用工具，以及工具如何改变人的工作方式。AI 是我们目前最感兴趣的方向。", body: <About /> },
   { path: "/demo/", interactive: true, title: "工作台演示", description: "读一段登录服务的补丁，试着批准或驳回创建 PR 的请求。所有操作都在浏览器里模拟。", body: <Demo /> },
   { path: "/vbot/", title: "VBot 桌面工作台", description: "用 VBot 安排日常巡检、查看代码评审意见，在收件箱里处理待审批的操作。", body: <Product product="vbot" /> },
   { path: "/vcoder-cloud/", title: "VCoder Cloud 云端编程", description: "VCoder Cloud 在单独的 Git 工作树里改代码、跑测试。你看过补丁并批准后，它才会推送分支，发起评审。", body: <Product product="cloud" /> },
