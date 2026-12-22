@@ -6,11 +6,15 @@
 
 ## 站点结构
 
-- [首页](https://curu-labs.ai/)展示三个项目和工程手记。[关于我们](https://curu-labs.ai/about/)介绍实验室、首页插图和参与途径。
+- [首页](https://curu-labs.ai/)展示三个项目和工程手记。[关于我们](https://curu-labs.ai/about/)介绍实验室、织机插图和参与途径。
 - [VBot](https://curu-labs.ai/vbot/) 和 [VCoder Cloud](https://curu-labs.ai/vcoder-cloud/) 各有独立的操作示例、运行条件和源码入口。
 - [工作台演示](https://curu-labs.ai/demo/)允许访客批准或驳回一次模拟推送。命令实验仅在浏览器内匹配岗位的 `require_rules` 和工具白名单，不执行命令。
 - [资源库](https://curu-labs.ai/hub/)支持分类、搜索、键盘操作和下载。先展示 [vbot-hub 快照](https://github.com/curu-labs/vbot-hub/tree/3e01202355c866b0aef85d17c6965613e1866076)，再读取公开仓库的最新目录。连接凭据由用户在自己的工作台配置。
 - [部署指南](https://curu-labs.ai/start/)提供本机或 Docker Compose 准备命令。命令只下载项目并编译或复制配置。启动服务前还需配置登录和密钥。Kubernetes 用户可在 [Helm Chart 发布工作流](https://github.com/curu-labs/vbot-deploy/actions/workflows/chart-release.yml)查阅发布状态。
+
+## 首页视觉
+
+首页用 [wordField.ts](src/wordField.ts) 将工程词汇排成四芒星。文字根据视口大小排版，指针移过时局部高亮。启用减少动态效果时关闭高亮。图案不承载导航或正文。链接预览使用 [1200 × 630 静态图](public/media/curu-labs.png)。
 
 ## 更新内容
 
@@ -34,4 +38,4 @@ pnpm preview    # 预览实际构建结果
 
 ## 许可
 
-本站代码采用 [MIT 许可](LICENSE)。首页的织机电脑为 Curu Labs 使用 AI 生成的概念插图。历史媒体文件及署名见 [public/media/credits.json](public/media/credits.json) 和[关于我们](https://curu-labs.ai/about/#credits)。各项目的使用条件见各自仓库，例见 [vbot-controld 的 PolyForm Noncommercial 1.0.0 许可](https://github.com/curu-labs/vbot-controld/blob/main/LICENSE)。
+本站代码采用 [MIT 许可](LICENSE)。关于页的织机电脑为 Curu Labs 使用 AI 生成的概念插图。历史媒体文件及署名见 [public/media/credits.json](public/media/credits.json) 和[关于我们](https://curu-labs.ai/about/#credits)。各项目的使用条件见各自仓库，例见 [vbot-controld 的 PolyForm Noncommercial 1.0.0 许可](https://github.com/curu-labs/vbot-controld/blob/main/LICENSE)。

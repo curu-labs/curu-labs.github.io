@@ -8,12 +8,12 @@ const projects = [
   },
   {
     name: "VCoder Cloud", kind: "云端编程", url: "/vcoder-cloud/",
-    description: "在自己的 Coder 工作区里修改代码、运行测试。打开差异视图，决定是否推送分支并提审。",
+    description: "在 Coder 工作区里改代码、跑测试。审阅差异后，决定是否推送分支并提审。",
     icon: <><path d="M12 33a8 8 0 1 1-1.8-15.8A12 12 0 0 1 33.6 16 9 9 0 0 1 33 33"/><path className="spot" d="m16 23-5 5 5 5m12-10 5 5-5 5m-4-12-4 15"/></>,
   },
   {
     name: "VBot Hub", kind: "岗位与技能", url: "/hub/",
-    description: "挑选一份岗位模板，看看它能使用哪些工具。下载技能和连接配置，改成适合你团队的版本。",
+    description: "查看岗位能用哪些工具，下载技能和连接配置，改成适合你团队的版本。",
     icon: <><path d="m3 14 19-9 19 9-19 9zM3 30l19 9 19-9"/><path className="spot" d="m3 22 19 9 19-9"/></>,
   },
 ];

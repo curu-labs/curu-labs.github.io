@@ -49,8 +49,12 @@ export function About() {
         <p>让 AI 帮忙修一个错误，它可能只需要几分钟就写好补丁。但接下来，它能改哪个目录？谁来检查测试结果？当你终于有空看它的改动时，工作区已经休眠了怎么办？</p>
         <p>这些问题决定了我们怎么做工具。我们用 VBot 整理任务和审批，用 VCoder Cloud 在独立工作树里处理代码，再把岗位和操作步骤写成可以逐行检查的文件，放进 VBot Hub。</p>
         <p><a href="/demo/">体验一次代码推送审批 <Arrow /></a></p>
-        <h2 id="illustration">首页插图里的织机</h2>
-        <p>首页那台虚构的电脑，右侧装着一台提花机。织工把纹样记在一串打孔卡上，换一组卡片，同一台织机就能织出另一种花样。</p>
+        <h2 id="illustration">用一张卡片记住一道工序</h2>
+        <p>我们把一台提花机和一台电脑画在了一起。织工把纹样记在一串打孔卡上，换一组卡片，同一台织机就能织出另一种花样。</p>
+        <figure className="loom">
+          <img src="/media/curu-loom.webp" srcSet="/media/curu-loom-800.webp 800w, /media/curu-loom.webp 1478w"
+            sizes="(max-width: 760px) 82vw, 640px" alt="一台用打孔卡编织橙色星纹的织机电脑" width={1478} height={1064} loading="lazy" />
+        </figure>
         <p>我们也想让工程经验这样流传。比如，评审代码时该检查哪些地方，哪一步要停下来问人。把这些经验写成一份<a href="/hub/">岗位模板</a>，别人就能读懂它、修改它，再用在自己的项目里。</p>
       </div>
       <figure className="film">
@@ -63,7 +67,7 @@ export function About() {
         <p>如果你想贡献一套岗位模板，欢迎到 <a href={ORG + "/vbot-hub"}>VBot Hub</a> 提交修改。有关实验室或网站的建议，可以在 <a href={ORG + "/curu-labs.github.io/issues"}>网站 Issues</a> 留言。这里是公开的，请勿粘贴密钥或私人数据。</p>
         <details className="credits" id="credits" open>
           <summary>图片与影像署名</summary>
-          <p>首页的织机电脑为 Curu Labs 使用 AI 生成的概念插图。站点收录的历史图片与影像来自 Wikimedia Commons。</p>
+          <p>本页的织机电脑为 Curu Labs 使用 AI 生成的概念插图。站点收录的历史图片与影像来自 Wikimedia Commons。</p>
           <ul>
             {CREDITS.map(c => <li key={c.page}><a href={c.page}>{c.title}</a> · {c.author} · <a href={c.licenceUrl}>{c.licence}</a></li>)}
           </ul>

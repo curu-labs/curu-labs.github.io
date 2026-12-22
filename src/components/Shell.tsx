@@ -29,7 +29,7 @@ const nav = [
 
 export function Header({ path }: {path: string}) {
   return (
-    <header className="mast wrap">
+    <header className={path === "/" ? "mast wrap on-cover" : "mast wrap"}>
       <Brand />
       <button type="button" className="menu" aria-expanded="false" aria-controls="navigation">
         <span className="open-label">菜单</span>

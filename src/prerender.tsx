@@ -23,8 +23,11 @@ for (const page of pages) {
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
     `<meta property="og:url" content="${url}" />`,
-    `<meta property="og:image" content="${origin}/media/curu-loom.webp" />`,
-    '<meta property="og:image:alt" content="一台用打孔卡编织橙色星纹的织机电脑" />',
+    `<meta property="og:image" content="${origin}/media/curu-labs.png" />`,
+    '<meta property="og:image:width" content="1200" />',
+    '<meta property="og:image:height" content="630" />',
+    '<meta property="og:image:alt" content="Curu Labs · 让 AI 动手，把决定留给人。" />',
+    '<meta name="twitter:card" content="summary_large_image" />',
   ].join("\n    ");
   const body = renderToString(<App page={page} />);
   const html = template.replace("<title>Curu Labs</title>", () => `<title>${title}</title>`)

@@ -27,6 +27,13 @@ document.addEventListener("keydown", event => {
   menu?.focus();
 });
 
+function initField() {
+  const canvas = document.querySelector<HTMLCanvasElement>(".word-field");
+  if (canvas) void import("./wordField").then(({ drawWordField }) => drawWordField(canvas));
+}
+
 if (import.meta.env.DEV || document.querySelector("main[data-interactive]")) {
-  void import("./client");
+  void import("./client").then(initField);
+} else {
+  initField();
 }

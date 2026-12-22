@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App, { getPage } from "./App";
 
@@ -7,5 +8,6 @@ if (main) {
   hydrateRoot(main, page.body);
 } else if (import.meta.env.DEV) {
   document.title = page.title;
-  createRoot(document.getElementById("root")!).render(<App page={page} />);
+  const root = createRoot(document.getElementById("root")!);
+  flushSync(() => root.render(<App page={page} />));
 }
