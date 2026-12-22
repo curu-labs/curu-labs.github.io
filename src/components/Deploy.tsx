@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Mode = "local" | "compose";
 
@@ -33,7 +33,6 @@ function commandFor(mode: Mode, name: string) {
   ].join("\n");
 }
 
-const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
 export function Deploy() {
   const [name, setName] = useState("curu-dev");
@@ -71,20 +70,23 @@ export function Deploy() {
 
   return (
     <section className="start wrap grid" id="start" aria-labelledby="start-title">
-      <div className="start__copy">
-        <h2 id="start-title" data-reveal>部署你的<br />VBot</h2>
-        <p data-reveal style={d(90)}>
+      <div className="start__copy prose">
+        <p className="kicker">部署指南</p>
+        <h1 id="start-title">自己运行 VBot</h1>
+        <p>
           在本机编译控制面，或用 Docker Compose 准备单机环境。命令会新建目录、下载源码。配置好密钥和登录方式后，再按指南启动服务。
         </p>
-        <p data-reveal style={d(120)}>
-          在 Kubernetes 上单独运行 <code>controld</code>，请查看
+        <h2>已有 Kubernetes 集群？</h2>
+        <p>
+          在 Kubernetes 上运行 <code>controld</code>，请查看
           <a href="https://github.com/curu-labs/vbot-deploy/tree/main/charts/vbot"> Helm Chart 配置</a>
-          和<a href="https://github.com/curu-labs/vbot-deploy/actions/workflows/chart-release.yml">发布记录</a>。安装前请确认对应版本的镜像已发布。
+          和<a href="https://github.com/curu-labs/vbot-deploy/actions/workflows/chart-release.yml">发布记录</a>。仓库中的配置可能先于安装包更新，请核对 Chart 和镜像的版本。
         </p>
+        <p>控制面采用 <a href="https://github.com/curu-labs/vbot-controld/blob/main/LICENSE">PolyForm 非商业许可</a>。各组件的适用范围请查阅对应仓库。</p>
       </div>
-      <div className="start__dlg" data-reveal style={d(160)}>
+      <div className="start__dlg">
         <div className="dlg" data-ui role="group" aria-labelledby="dlg-title">
-          <h3 id="dlg-title">准备工作台</h3>
+          <h2 id="dlg-title">准备工作台</h2>
           <label>
             新目录名称
             <input
