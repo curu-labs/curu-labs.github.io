@@ -6,7 +6,7 @@
 
 ## 站点结构
 
-- [首页](https://curu-labs.ai/)展示三个项目和工程手记。[关于我们](https://curu-labs.ai/about/)讲述名字与《指环王》的渊源，介绍实验室、首页插图和参与途径。
+- [首页](https://curu-labs.ai/)展示三个项目和工程手记。[关于我们](https://curu-labs.ai/about/)介绍实验室、首页插图和参与途径。
 - [VBot](https://curu-labs.ai/vbot/) 和 [VCoder Cloud](https://curu-labs.ai/vcoder-cloud/) 各有独立的操作示例、运行条件和源码入口。
 - [工作台演示](https://curu-labs.ai/demo/)允许访客批准或驳回一次模拟推送。命令实验仅在浏览器内匹配岗位的 `require_rules` 和工具白名单，不执行命令。
 - [资源库](https://curu-labs.ai/hub/)支持分类、搜索、键盘操作和下载。先展示 [vbot-hub 快照](https://github.com/curu-labs/vbot-hub/tree/3e01202355c866b0aef85d17c6965613e1866076)，再读取公开仓库的最新目录。连接凭据由用户在自己的工作台配置。

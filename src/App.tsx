@@ -17,9 +17,9 @@ function Home() {
       <Projects />
       <Notes />
       <section className="lab-link wrap">
-        <h2>为什么叫 Curu？</h2>
+        <h2>关于实验室</h2>
         <div>
-          <p>Curu（库如）这个名字来自托尔金的《指环王》。在中洲的精灵语里，它有「技艺」的意思。</p>
+          <p>一项任务交给 AI 之后，你还需要知道它做过什么、什么时候该停下来，以及自己能在哪里接手。我们围绕这三个问题做工具。</p>
           <a className="text-link" href="/about/">认识 Curu Labs <Arrow /></a>
         </div>
       </section>
@@ -47,7 +47,7 @@ const missing: Page = {
 
 export const pages: Page[] = [
   { path: "/", title: "Curu Labs · 独立 AI 工程实验室", description: "我们为开发者做协作工具。体验 VBot 工作台、了解 VCoder Cloud，阅读工程手记，下载岗位模板和技能。", body: <Home /> },
-  { path: "/about/", title: "关于我们", description: "Curu 的名字来自托尔金的《指环王》。了解实验室关注的工程问题和参与项目的方式。", body: <About /> },
+  { path: "/about/", title: "关于我们", description: "了解 Curu Labs 怎样设计开发者工具，以及如何参与项目。", body: <About /> },
   { path: "/demo/", interactive: true, title: "工作台演示", description: "检查一次模拟推送，批准或驳回它，再试试不同岗位的命令审批规则。", body: <Demo /> },
   { path: "/vbot/", title: "VBot 桌面工作台", description: "管理 AI 同事的任务、审批和交付物，了解如何自己运行 VBot。", body: <Product product="vbot" /> },
   { path: "/vcoder-cloud/", title: "VCoder Cloud 云端编程", description: "在独立工作树中完成修改与测试，审查改动，再决定是否推送提审。", body: <Product product="cloud" /> },
